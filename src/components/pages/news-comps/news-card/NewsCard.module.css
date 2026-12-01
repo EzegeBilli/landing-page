@@ -125,3 +125,12 @@
 .link:hover {
   text-decoration: underline;
 }
+
+.imageFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}

@@ -51,7 +51,7 @@ const AppRoutes = () => {
         <Route path="/deputy-directors/:id" element={<MemberDetailPage deputyProfile />} />
 
         <Route path="/news" element={<News />} />
-        <Route path="/news/:id" element={<NewsDetail />} />
+        <Route path="/news/:slug" element={<NewsDetail />} />
         <Route path="/gallery" element={<Gallery />} />
 
         <Route

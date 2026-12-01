@@ -114,12 +114,6 @@
   aspect-ratio: 16 / 9;
 }
 
-.image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .content {
   display: flex;
   flex-direction: column;
@@ -188,3 +182,20 @@
   font-size: 0.78rem;
   color: var(--muted-foreground);
 }
+
+.titleSkeleton, .imageSkeleton {
+  border-radius: 8px;
+  background: var(--muted);
+}
+.titleSkeleton { width: 70%; height: 2.5rem; margin-bottom: 2rem; }
+.imageSkeleton { aspect-ratio: 16 / 9; }
+.tags, .share { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+.tags { padding: 0; list-style: none; }
+.tags li, .share button, .share input { padding: .5rem .75rem; border-radius: 4px; background: var(--card); border: 1px solid var(--border); }
+.share button { display: inline-flex; align-items: center; gap: .5rem; }
+.share input { flex: 1 1 14rem; min-width: 0; }
+.relatedCard figure { aspect-ratio: 16 / 10; margin: 0; }
+.relatedCard figure > span { color: var(--muted-foreground); }
+
+.content h2 { font-size: 1.3rem; }
+.content ul { list-style: disc; padding-inline-start: 1.5rem; }
