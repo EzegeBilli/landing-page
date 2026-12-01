@@ -71,3 +71,12 @@ export default defineConfig([
   },
 ])
 ```
+
+# Search and social previews
+
+`npm run build` renders public pages into `dist` and generates `sitemap.xml` and `robots.txt`. Netlify publishes this directory. Page titles, descriptions, canonical URLs, and sharing metadata are maintained in `src/seo/metadata.ts`.
+
+Set `VITE_SITE_URL` to the production origin in Netlify when the canonical domain changes. After deploying, verify the domain in Google Search Console and submit `/sitemap.xml`. Check a public page's sharing preview in the relevant social platform's preview tool.
+
+Individual news and event pages load their title and description from the API in the browser. Their initial HTML provides a section-level preview. Account and verification pages carry `noindex` and are omitted from the sitemap.
+

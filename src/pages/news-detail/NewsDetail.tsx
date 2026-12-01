@@ -6,11 +6,13 @@ import { ApiError } from "../../api/client";
 import { getPost, listPosts, postCategories, postDate, postKeys, postPath } from "../../api/posts";
 import PostImage from "../../components/pages/news-comps/news-card/PostImage";
 import { parseArticleBody } from "./articleBody";
+import { usePageMetadata } from "../../seo/usePageMetadata";
+import { detailMetadata, entryMetadata, pageMetadata, siteOrigin } from "../../seo/metadata";
 import styles from "./NewsDetail.module.css";
 
 function ShareArticle({ title, slug }: { title: string; slug: string }) {
   const [feedback, setFeedback] = useState<"copied" | "manual">();
-  const url = new URL(postPath(slug), window.location.origin).href;
+  const url = new URL(postPath(slug), siteOrigin).href;
 
   async function share() {
     try {
@@ -53,8 +55,17 @@ const NewsDetail = () => {
     enabled: !!article,
   });
   const related = relatedQuery.data?.posts.filter((post) => post.slug !== slug).slice(0, 3) ?? [];
+  const missing = !slug || (articleQuery.error instanceof ApiError && articleQuery.error.status === 404);
+  usePageMetadata(article
+    ? detailMetadata(
+      postPath(article.slug),
+      article.title,
+      article.metaDescription?.trim() || article.body.trim().replace(/\s+/g, " ").slice(0, 160),
+      { type: "article", image: article.coverImageUrl },
+    )
+    : missing ? pageMetadata("/404") : entryMetadata("/news"));
 
-  if (!slug || (articleQuery.error instanceof ApiError && articleQuery.error.status === 404)) {
+  if (missing) {
     return (
       <div className={styles.notFound}>
         <h2>Article not found</h2>

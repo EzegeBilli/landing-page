@@ -1,1 +1,3 @@
-/*  /index.html  200
+/news/:slug  /news-entry.html  200
+/events/:id  /event-entry.html  200
+/business-directory/:id  /business-entry.html  200

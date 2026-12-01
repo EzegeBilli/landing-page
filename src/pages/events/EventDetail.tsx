@@ -8,6 +8,8 @@ import { ApiError } from "../../api/client";
 import { retryUnlessClientError } from "../../api/mentorship";
 import { useAuth } from "../../context/auth/useAuth";
 import { useEventAction, useMyEvents } from "./useEvents";
+import { usePageMetadata } from "../../seo/usePageMetadata";
+import { detailMetadata, entryMetadata, pageMetadata } from "../../seo/metadata";
 import styles from "./Events.module.css";
 
 export default function EventDetailPage() {
@@ -39,6 +41,16 @@ function EventDetailContent() {
     try { const response = await action.mutateAsync(registered); setFeedback(response.message); } catch { /* Server error is rendered below, after reconciliation. */ }
   };
   const missing = !validId || (detail.error instanceof ApiError && detail.error.status === 404);
+  usePageMetadata(missing
+    ? pageMetadata("/404")
+    : event && !detail.isError
+      ? detailMetadata(
+        `/events/${event._id}`,
+        event.title,
+        event.description?.trim().replace(/\s+/g, " ").slice(0, 160) || "Find event information and registration details from the NMU Alumni Network.",
+        { image: safeEventUrl(event.coverImageUrl) },
+      )
+      : entryMetadata("/events"));
   return <section className={styles.events}><div className={styles.container}>
     <div className={styles.controls}><Link to="/events">All events</Link><Link to="/events/my-events">My events</Link></div>
     {missing ? <div><h1>Event unavailable</h1><p>This event may have been unpublished or removed.</p></div> : <>

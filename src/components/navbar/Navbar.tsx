@@ -8,7 +8,7 @@ import { Button } from "../ui/button/Button";
 import styles from "./Navbar.module.css";
 
 function NavbarContent({ pathname }: { pathname: string }) {
-  const [scrolled, setScrolled] = useState(() => window.scrollY > 10);
+  const [scrolled, setScrolled] = useState(() => typeof window !== "undefined" && window.scrollY > 10);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
