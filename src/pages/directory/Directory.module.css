@@ -1,102 +1,28 @@
-.page {
-  min-height: 100vh;
-  background: var(--background);
-}
-
-.hero {
-  background: linear-gradient(145deg, var(--primary) 0%, #162a4a 55%, #1e3a5f 100%);
-  color: #fff;
-  padding: 7rem 1.5rem 3.5rem;
-  text-align: center;
-}
-
-.heroInner {
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.hero p {
-  font-size: 1.15rem;
-  opacity: 0.85;
-  line-height: 1.6;
-}
-
-.controls {
-  background: var(--card);
-  border-bottom: 1px solid var(--muted);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-}
-
 .controlsInner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
-  display: flex;
+  composes: listingControlsInner from "../../styles/CommunityPages.module.css";
   flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
 }
 
 .searchWrap {
-  position: relative;
-  flex: 1 1 260px;
-  min-width: 200px;
+  composes: listingSearch from "../../styles/CommunityPages.module.css";
 }
 
 .searchIcon {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted-foreground);
-  pointer-events: none;
+  composes: listingSearchIcon from "../../styles/CommunityPages.module.css";
 }
 
 .searchInput {
-  width: 100%;
-  padding: 0.7rem 1rem 0.7rem 2.6rem;
-  border: 1px solid var(--input-border);
-  border-radius: 4px;
-  font-size: 1rem;
-  background: var(--background);
-}
-
-.searchInput:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: inset 0 0 0 1px var(--primary);
-  background: var(--card);
+  composes: listingSearchInput from "../../styles/CommunityPages.module.css";
 }
 
 .select {
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--input-border);
-  border-radius: 4px;
-  font-size: 0.9rem;
-  background: var(--card);
-  color: var(--foreground);
-  cursor: pointer;
-  min-width: 220px;
+  composes: listingSelect from "../../styles/CommunityPages.module.css";
 }
 
-.select:focus {
-  outline: none;
-  border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
-
 .meta {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1.1rem 1.5rem 0;
-  font-size: 0.9rem;
+  composes: listingContainer from "../../styles/CommunityPages.module.css";
+  padding-top: 20px;
+  font-size: .9rem;
   color: var(--muted-foreground);
 }
 
@@ -108,12 +34,6 @@
   padding: 1.5rem 0 5rem;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
@@ -121,19 +41,10 @@
 }
 
 .card {
+  composes: listingCard from "../../styles/CommunityPages.module.css";
   display: flex;
   gap: 1rem;
-  background: var(--card);
-  border-radius: 14px;
-  padding: 1.1rem;
-  border: 1px solid var(--muted);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem;
 }
 
 .photo {
@@ -202,11 +113,6 @@
   .controlsInner {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .searchWrap {
-    flex: 0 0 auto;
-    min-width: 0;
   }
 
   .select {

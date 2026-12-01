@@ -1,7 +1,7 @@
 import Loader from "../../components/ui/loader/Loader";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Check, Mail, Users, X } from "lucide-react";
+import { Check, Inbox, Mail, Send, Users, X } from "lucide-react";
 import styles from "./Profile.module.css";
 import { toast } from "../../components/toast/toast";
 import {
@@ -79,7 +79,7 @@ export default function MentorshipRequests({ userId, isMentor, isDemo }: Props) 
     <>
       {showReceived && (
         <div className={styles.card}>
-          <h2>Mentorship Requests Received</h2>
+          <h2><Inbox size={22} aria-hidden="true" /> Requests received</h2>
           {received.isPending && <Loader label="Loading requests…" />}
           {received.isError && <LoadError error={received.error} onRetry={() => void received.refetch()} />}
           {received.isSuccess && (received.data.length === 0 ? (
@@ -130,7 +130,7 @@ export default function MentorshipRequests({ userId, isMentor, isDemo }: Props) 
       )}
 
       <div className={styles.card}>
-        <h2>My Mentorship Requests</h2>
+        <h2><Send size={22} aria-hidden="true" /> Requests sent</h2>
         {isDemo ? (
           <p className={styles.empty}>
             Mentorship requests are available to registered members. The demo account can't send them.

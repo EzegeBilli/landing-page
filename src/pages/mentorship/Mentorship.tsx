@@ -1,8 +1,9 @@
+import layout from "../../styles/CommunityPages.module.css";
 import Loader from "../../components/ui/loader/Loader";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, Filter, Search, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Filter, Search, X } from "lucide-react";
 import styles from "./Mentorship.module.css";
 import MentorCard from "../../components/pages/mentorship-comps/mentor-card/MentorCard";
 import { useAuth } from "../../context/auth/useAuth";
@@ -183,18 +184,21 @@ const Mentorship = () => {
   const pagination = mentors.data?.pagination ?? null;
 
   return (
-    <div className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <h1>Find a Mentor</h1>
+    <div className={layout.page}>
+      <section className={layout.hero} aria-labelledby="mentors-title">
+        <div className={`${layout.heroInner} ${layout.listingHeroInner}`}>
+          <h1 id="mentors-title">Find a <em>mentor</em></h1>
           <p>
             Connect one-on-one with alumni who've walked the path before you —
             from the bridge to the boardroom.
           </p>
+          <div className={layout.heroActions}>
+            <a href="#browse-mentors">Browse mentors</a>
+          </div>
         </div>
       </section>
 
-      <div className={styles.controls}>
+      <div className={layout.listingControls} id="browse-mentors" tabIndex={-1}>
         <div className={styles.controlsInner}>
           <span className={styles.filterLabel}>
             <Filter size={15} />
@@ -214,14 +218,15 @@ const Mentorship = () => {
             )}
             <div
               className={styles.tabsRow}
+              role="group"
+              aria-label="Filter by discipline"
               ref={tabsRef}
               onScroll={updateScrollFades}
             >
               <button
                 type="button"
-                className={`${styles.tab} ${
-                  discipline === "all" ? styles.tabActive : ""
-                }`}
+                aria-pressed={discipline === "all"}
+                  className={styles.tab}
                 onClick={() => selectDiscipline("all")}
               >
                 All Disciplines
@@ -233,9 +238,8 @@ const Mentorship = () => {
                 <button
                   key={d}
                   type="button"
-                  className={`${styles.tab} ${
-                    discipline === d ? styles.tabActive : ""
-                  }`}
+                  aria-pressed={discipline === d}
+                  className={styles.tab}
                   onClick={() => selectDiscipline(d)}
                 >
                   {d}
@@ -263,13 +267,13 @@ const Mentorship = () => {
         <div className={styles.becomeMentorBanner}>
           <p>Want to guide the next generation of NMU graduates?</p>
           <Link to="/profile" className={styles.becomeMentorLink}>
-            Become a mentor from your profile →
+            Become a mentor from your profile <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       )}
 
       <section className={styles.section}>
-        <div className={styles.container}>
+        <div className={layout.listingContainer}>
           <label className={styles.searchBox}>
             <Search size={16} aria-hidden="true" />
             <span className={styles.srOnly}>Search mentors by name</span>

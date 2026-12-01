@@ -9,7 +9,7 @@ export interface MemberProfile {
   rank?: string;
   shortBio: string;
   fullBio: string;
-  category: "executive" | "directors" | "members" | "trustees";
+  category: "executive" | "directors" | "deputies" | "members" | "trustees";
 }
 export type EventStatus = "Upcoming" | "Ongoing" | "Past";
 

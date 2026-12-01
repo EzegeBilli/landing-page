@@ -24,7 +24,7 @@ const NewsDetail = () => {
         <h2>Article not found</h2>
         <p>The story you're looking for doesn't exist or has been moved.</p>
         <Link to="/news" className={styles.primaryBtn}>
-          ← Back to News &amp; Blog
+          <ArrowLeft size={16} aria-hidden="true" /> Back to News &amp; Blog
         </Link>
       </div>
     );

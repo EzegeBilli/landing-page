@@ -1,196 +1,151 @@
-import { ChevronDown, LogOut, Menu, User, X } from "lucide-react";
-import logo from '../../assets/images/svg/Asset 7@2x.png'
-import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
-import styles from "./Navbar.module.css";
-import { Button } from "../ui/button/Button";
-import { navLinks, moreLinks } from "../../constants/NavLinks";
+﻿import { ChevronDown, LogOut, Menu, User, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
+import logo from "../../assets/images/svg/Asset 7@2x.png";
+import { navGroups } from "../../constants/NavLinks";
 import { useAuth } from "../../context/auth/useAuth";
+import { Button } from "../ui/button/Button";
+import styles from "./Navbar.module.css";
 
-export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
-  const location = useLocation();
+function NavbarContent({ pathname }: { pathname: string }) {
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 10);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const groupRef = useRef<HTMLButtonElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
   const navigate = useNavigate();
   const { isAuthenticated, user, logout } = useAuth();
-  const moreRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
-        setMoreOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const isHome = location.pathname === "/";
-
-  const handleLogout = () => {
-    logout();
-    setMobileMenuOpen(false);
-    navigate("/login");
+  const closeMenu = () => {
+    setOpenGroup(null);
+    setMobileOpen(false);
   };
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) closeMenu();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, []);
 
   return (
     <nav
-      className={`${styles.navbar} ${
-        scrolled || mobileMenuOpen || !isHome ? styles.scrolled : ""
-      }`}
+      ref={navRef}
+      aria-label="Main navigation"
+      className={`${styles.navbar} ${scrolled || mobileOpen || openGroup || pathname !== "/" ? styles.solid : ""}`}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        if (openGroup) {
+          setOpenGroup(null);
+          groupRef.current?.focus();
+        } else if (mobileOpen) {
+          setMobileOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
     >
       <div className={styles.container}>
-        {/* Logo */}
-        <Link to="/" className={styles.logo}>
+        <Link to="/" className={styles.logo} aria-label="NMU Alumni Network home" onClick={closeMenu}>
           <img src={logo} alt="" />
         </Link>
 
-        {/* Desktop Navigation */}
-        <div className={styles.desktopNav}>
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={`${styles.navLink} ${
-                location.pathname === link.path ? styles.active : ""
-              }`}
-            >
-              {link.name}
-            </Link>
-          ))}
-
-          <div className={styles.moreWrap} ref={moreRef}>
-            <button
-              type="button"
-              className={`${styles.navLink} ${styles.moreToggle} ${
-                moreLinks.some((l) => l.path === location.pathname)
-                  ? styles.active
-                  : ""
-              }`}
-              onClick={() => setMoreOpen((v) => !v)}
-            >
-              More <ChevronDown size={14} />
-            </button>
-
-            {moreOpen && (
-              <div className={styles.moreDropdown}>
-                {moreLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    to={link.path}
-                    className={styles.moreDropdownLink}
-                    onClick={() => setMoreOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Desktop Actions */}
-        <div className={styles.desktopActions}>
-          {isAuthenticated ? (
-            <>
-              <Link to="/profile" className={styles.profilePill}>
-                <User size={15} />
-                {user?.fullName.split(" ")[0]}
-              </Link>
-              <Button variant="ghost" onClick={handleLogout}>
-                <LogOut size={15} /> Log Out
-              </Button>
-            </>
-          ) : (
-            <>
-              <Link to="/login">
-                <Button variant="ghost">Log In</Button>
-              </Link>
-              <Link to="/register">
-                <Button>Join the Network</Button>
-              </Link>
-            </>
-          )}
-        </div>
-
-        {/* Mobile Menu Toggle */}
         <button
+          ref={toggleRef}
+          type="button"
           className={styles.mobileToggle}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={mobileOpen}
+          aria-controls={menuId}
+          onClick={() => {
+            setMobileOpen(!mobileOpen);
+            setOpenGroup(null);
+          }}
         >
-          {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          {mobileOpen ? <X size={26} /> : <Menu size={26} />}
         </button>
-      </div>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className={styles.mobileMenu}>
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={styles.mobileNavLink}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </Link>
-          ))}
+        <div id={menuId} className={`${styles.menu} ${mobileOpen ? styles.menuOpen : ""}`}>
+          <ul className={styles.primaryLinks}>
+            <li>
+              <NavLink to="/" end className={styles.navLink} onClick={closeMenu}>Home</NavLink>
+            </li>
+            {navGroups.map((group, index) => {
+              const isOpen = openGroup === group.name;
+              const isActive = group.links.some(({ path }) =>
+                pathname === path || pathname.startsWith(`${path}/`),
+              );
+              const panelId = `${menuId}-${index}`;
 
-          <div className={styles.mobileDivider} />
+              return (
+                <li key={group.name} className={styles.group}>
+                  <button
+                    ref={isOpen ? groupRef : undefined}
+                    type="button"
+                    className={`${styles.navLink} ${styles.groupToggle} ${isActive ? styles.active : ""}`}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenGroup(isOpen ? null : group.name)}
+                  >
+                    {group.name}
+                    <ChevronDown size={15} aria-hidden="true" />
+                  </button>
+                  <ul className={styles.subnav} id={panelId} hidden={!isOpen}>
+                    {group.links.map((link) => (
+                      <li key={link.path}>
+                        <NavLink to={link.path} className={styles.subnavLink} onClick={closeMenu}>
+                          {link.name}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
 
-          {moreLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.path}
-              className={styles.mobileNavLink}
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              {link.name}
-            </Link>
-          ))}
-
-          <div className={styles.mobileActions}>
+          <div className={styles.actions}>
             {isAuthenticated ? (
               <>
-                <Link to="/profile" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-center">
-                    <User size={15} /> My Profile
-                  </Button>
+                <Link to="/profile" className={styles.profilePill} onClick={closeMenu}>
+                  <User size={15} aria-hidden="true" /> {user?.fullName.split(" ")[0] || "My Profile"}
                 </Link>
-                <Button
-                  className="w-full justify-center"
-                  onClick={handleLogout}
-                >
-                  <LogOut size={15} /> Log Out
+                <Button variant="ghost" onClick={() => {
+                  logout();
+                  closeMenu();
+                  navigate("/login");
+                }}>
+                  <LogOut size={15} aria-hidden="true" /> Log Out
                 </Button>
               </>
             ) : (
               <>
-                <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-center">
-                    Log In
-                  </Button>
-                </Link>
-                <Link to="/register" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full justify-center">
-                    Join the Network
-                  </Button>
-                </Link>
+                <Button asChild variant="ghost">
+                  <Link to="/login" onClick={closeMenu}>Log In</Link>
+                </Button>
+                <Button asChild>
+                  <Link to="/register" onClick={closeMenu}>Join the Network</Link>
+                </Button>
               </>
             )}
           </div>
         </div>
-      )}
+      </div>
     </nav>
   );
+}
+
+export function Navbar() {
+  const { pathname } = useLocation();
+  return <NavbarContent key={pathname} pathname={pathname} />;
 }

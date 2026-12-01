@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import layout from "../../styles/CommunityPages.module.css";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -49,7 +50,7 @@ const Gallery = () => {
             <span className={layout.eyebrow}>Photo gallery</span>
             <h1 id="gallery-title">Shared experiences.<br /><em>Lasting memories.</em></h1>
             <p>Moments from campus life, graduations, reunions and events across the NMU Alumni Network.</p>
-            <div className={layout.heroActions}><a href="#gallery-collection">Explore the gallery <span aria-hidden="true">&darr;</span></a><Link to="/events">Discover events</Link></div>
+            <div className={layout.heroActions}><a href="#gallery-collection">Explore the gallery <ArrowDown size={16} aria-hidden="true" /></a><Link to="/events">Discover events</Link></div>
           </div>
           <GalleryHero />
         </div>

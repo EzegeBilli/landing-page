@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import Loader from "../../components/ui/loader/Loader";
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -49,7 +50,7 @@ function EventDetailContent() {
             <span className={styles.eyebrow}>{eventTypes[event.type] ?? "Alumni event"}</span>
             <h1>{event.title}</h1>
             <p>{eventDate(event.startDate)} &middot; {event.format} &middot; {eventStarted(event, now) ? "Past event" : "Upcoming event"}</p>
-            <a href="#event-information" className={styles.detailJump}>Discover the event <span aria-hidden="true">↓</span></a>
+            <a href="#event-information" className={styles.detailJump}>Discover the event <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
           {safeEventUrl(event.coverImageUrl) && <figure className={styles.coverFrame}><img className={styles.cover} src={safeEventUrl(event.coverImageUrl)} alt={event.title} /></figure>}
         </header>

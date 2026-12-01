@@ -19,6 +19,22 @@
 .sectionIntro { max-width:1280px; margin:0 auto; padding:56px 40px 32px; scroll-margin-top:96px; }
 .sectionIntro h2 { font-family:"Poppins",sans-serif; font-size:clamp(28px,3.5vw,42px); font-weight:600; line-height:1.2; letter-spacing:-.035em; }
 .sectionIntro p { margin-top:16px; color:#4a5b6c; font-size:16px; line-height:1.7; max-width:65ch; }
+.listingHeroInner { max-width:1200px; margin:0 auto; padding:32px 0 64px; }
+.listingContainer { max-width:1280px; margin:0 auto; padding-inline:40px; }
+.listingControls { background:var(--card); border-block:1px solid var(--muted); scroll-margin-top:96px; }
+.listingControlsInner { composes:listingContainer; display:flex; align-items:center; gap:16px; padding-block:20px; }
+.listingSearch { flex:1 1 240px; min-width:0; position:relative; }
+.listingSearchIcon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted-foreground); pointer-events:none; }
+.listingSearchInput,.listingSelect { padding:12px 16px; border:1px solid var(--input-border); border-radius:4px; font:inherit; font-size:.9375rem; background:var(--background); color:var(--foreground); }
+.listingSearchInput { width:100%; padding-left:42px; }
+.listingSelect { cursor:pointer; }
+.listingSelect:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.listingAction { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border:1px solid var(--accent); border-radius:4px; background:var(--accent); color:var(--primary); font-size:.875rem; font-weight:600; cursor:pointer; }
+.listingAction:hover { border-color:var(--primary); }
+.listingTab { display:inline-flex; align-items:center; gap:8px; padding:12px 14px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted-foreground); font-size:.875rem; font-weight:500; cursor:pointer; white-space:nowrap; }
+.listingTab:hover,.listingTab[aria-pressed="true"] { color:var(--primary); border-bottom-color:var(--accent); }
+.listingTab[aria-pressed="true"] { font-weight:600; }
+.listingCard { background:var(--card); border:1px solid var(--muted); border-top:2px solid var(--accent); border-radius:4px; overflow-wrap:anywhere; }
 @media(max-width:860px) {
   .hero { padding:104px 20px 0; }
   .heroGrid { grid-template-columns:1fr; gap:32px; }
@@ -29,4 +45,9 @@
   .heroPhoto img { aspect-ratio:3/2; }
   .heroPhoto figcaption { left:0; }
   .sectionIntro { padding:40px 20px 24px; }
+  .listingHeroInner { padding:0 0 40px; }
+  .listingContainer { padding-inline:20px; }
+}
+@media(max-width:700px) {
+  .listingSearch,.listingSelect { flex:none; width:100%; }
 }

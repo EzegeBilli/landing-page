@@ -1,7 +1,8 @@
-import { useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Globe, Mail, MapPin, Phone } from "lucide-react";
+﻿import { Link, useParams } from "react-router-dom";
+import { Building2, Globe, Mail, MapPin, Phone } from "lucide-react";
+import layout from "../../styles/CommunityPages.module.css";
 import styles from "./BusinessDetail.module.css";
+import BusinessCard from "../../components/pages/business-comps/business-card/BusinessCard";
 import {
   getAllBusinesses,
   getBusinessById,
@@ -10,123 +11,114 @@ import {
 const BusinessDetail = () => {
   const { id } = useParams<{ id: string }>();
   const business = getBusinessById(id || "");
-
-  const related = useMemo(() => {
-    if (!business) return [];
-    return getAllBusinesses()
-      .filter((b) => b.category === business.category && b.id !== business.id)
-      .slice(0, 3);
-  }, [business]);
+  const directoryLink = <Link to="/business-directory">Business directory</Link>;
 
   if (!business) {
     return (
-      <div className={styles.notFound}>
-        <h2>Business not found</h2>
-        <p>This listing doesn't exist or may have been removed.</p>
-        <Link to="/business-directory" className={styles.primaryBtn}>
-          ← Back to Business Directory
-        </Link>
+      <div className={layout.page}>
+        <section className={layout.hero} aria-labelledby="missing-business-title">
+          <div className={layout.listingHeroInner}>
+            <h1 id="missing-business-title">Business not found</h1>
+            <p>This listing may have been removed.</p>
+            <div className={layout.heroActions}>{directoryLink}</div>
+          </div>
+        </section>
       </div>
     );
   }
 
+  const related = getAllBusinesses()
+    .filter((listing) => listing.category === business.category && listing.id !== business.id)
+    .slice(0, 3);
   const websiteHref = business.website
-    ? `https://${business.website.replace(/^https?:\/\//, "")}`
+    ? `https://${business.website.replace(/^https?:\/\//i, "")}`
     : undefined;
 
   return (
-    <div className={styles.page}>
-      <div className={styles.topBar}>
-        <div className={styles.topBarInner}>
-          <Link to="/business-directory" className={styles.backLink}>
-            <ArrowLeft size={16} /> All Businesses
-          </Link>
-        </div>
-      </div>
+    <div className={layout.page}>
+      <section className={layout.hero} aria-labelledby="business-title">
+        <div className={styles.heroContent}>
+          <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+            {directoryLink}
+          </nav>
+          <div className={styles.heroGrid}>
+            <div className={styles.identity}>
+              {business.logo && (
+                <img
+                  key={business.logo}
+                  src={business.logo}
+                  alt=""
+                  className={styles.logo}
+                  onError={(event) => { event.currentTarget.hidden = true; }}
+                />
+              )}
+              <p className={layout.eyebrow}>{business.category}</p>
+              <h1 id="business-title">{business.businessName}</h1>
+              <p className={styles.owner}>Owned by {business.ownerName}</p>
+            </div>
 
-      <div className={styles.coverWrap}>
-        <img
-          src={business.coverImage}
-          alt={business.businessName}
-          className={styles.cover}
-        />
-      </div>
-
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <img
-            src={business.logo}
-            alt=""
-            aria-hidden="true"
-            className={styles.logo}
-          />
-          <div>
-            <span className={styles.category}>{business.category}</span>
-            <h1 className={styles.name}>{business.businessName}</h1>
-            <p className={styles.owner}>Owned by {business.ownerName}</p>
+            <div className={styles.coverWrap} aria-hidden="true">
+              <Building2 size={48} />
+              {business.coverImage && (
+                <img
+                  key={business.coverImage}
+                  src={business.coverImage}
+                  alt=""
+                  className={styles.cover}
+                  fetchPriority="high"
+                  onError={(event) => { event.currentTarget.hidden = true; }}
+                />
+              )}
+            </div>
           </div>
-        </header>
+        </div>
+      </section>
 
+      <div className={layout.listingContainer}>
         <div className={styles.contentGrid}>
-          <section className={styles.about}>
-            <h2>About</h2>
+          <section className={styles.about} aria-labelledby="business-about">
+            <h2 id="business-about">About the business</h2>
             <div className={styles.description}>
-              {business.description
-                .split("\n")
-                .filter((p) => p.trim())
-                .map((paragraph, i) => (
-                  <p key={i}>{paragraph.trim()}</p>
-                ))}
+              {business.description.split("\n").map((paragraph) => paragraph.trim()).filter(Boolean).map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
             </div>
           </section>
 
-          <aside className={styles.contactCard}>
-            <h2>Contact</h2>
-            <ul className={styles.contactList}>
-              <li>
-                <MapPin size={16} /> {business.location}
-              </li>
+          <section className={styles.contactCard} aria-labelledby="business-contact">
+            <h2 id="business-contact">Contact details</h2>
+            <dl className={styles.contactList}>
+              <div>
+                <dt><MapPin size={17} aria-hidden="true" /> Location</dt>
+                <dd>{business.location}</dd>
+              </div>
               {business.phone && (
-                <li>
-                  <Phone size={16} />
-                  <a href={`tel:${business.phone}`}>{business.phone}</a>
-                </li>
+                <div>
+                  <dt><Phone size={17} aria-hidden="true" /> Phone</dt>
+                  <dd><a href={`tel:${business.phone.replace(/[^+\d]/g, "")}`}>{business.phone}</a></dd>
+                </div>
               )}
               {business.email && (
-                <li>
-                  <Mail size={16} />
-                  <a href={`mailto:${business.email}`}>{business.email}</a>
-                </li>
+                <div>
+                  <dt><Mail size={17} aria-hidden="true" /> Email</dt>
+                  <dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+                </div>
               )}
-              {business.website && websiteHref && (
-                <li>
-                  <Globe size={16} />
-                  <a href={websiteHref} target="_blank" rel="noopener noreferrer">
-                    {business.website}
-                  </a>
-                </li>
+              {websiteHref && (
+                <div>
+                  <dt><Globe size={17} aria-hidden="true" /> Website</dt>
+                  <dd><a href={websiteHref} target="_blank" rel="noopener noreferrer">{business.website}</a></dd>
+                </div>
               )}
-            </ul>
-          </aside>
+            </dl>
+          </section>
         </div>
 
         {related.length > 0 && (
-          <section className={styles.relatedSection}>
-            <h2>More in {business.category}</h2>
+          <section className={styles.relatedSection} aria-labelledby="related-businesses">
+            <h2 id="related-businesses">More in {business.category}</h2>
             <div className={styles.relatedGrid}>
-              {related.map((r) => (
-                <Link
-                  key={r.id}
-                  to={`/business-directory/${r.id}`}
-                  className={styles.relatedCard}
-                >
-                  <img src={r.coverImage} alt={r.businessName} loading="lazy" />
-                  <div>
-                    <strong>{r.businessName}</strong>
-                    <span>{r.location}</span>
-                  </div>
-                </Link>
-              ))}
+              {related.map((listing) => <BusinessCard key={listing.id} business={listing} />)}
             </div>
           </section>
         )}

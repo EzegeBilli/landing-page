@@ -1,3 +1,4 @@
+import layout from "../../styles/CommunityPages.module.css";
 import { useMemo, useState } from "react";
 import { Briefcase, MapPin, Search } from "lucide-react";
 import styles from "./Directory.module.css";
@@ -33,18 +34,21 @@ const Directory = () => {
   }, [search, discipline]);
 
   return (
-    <div className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <h1>Alumni Directory</h1>
+    <div className={layout.page}>
+      <section className={layout.hero} aria-labelledby="alumni-title">
+        <div className={`${layout.heroInner} ${layout.listingHeroInner}`}>
+          <h1 id="alumni-title">Alumni <em>Directory</em></h1>
           <p>
             Search and connect with NMU graduates working across the global
             maritime industry.
           </p>
+          <div className={layout.heroActions}>
+            <a href="#browse-alumni">Browse alumni</a>
+          </div>
         </div>
       </section>
 
-      <div className={styles.controls}>
+      <div className={layout.listingControls} id="browse-alumni" tabIndex={-1}>
         <div className={styles.controlsInner}>
           <div className={styles.searchWrap}>
             <Search className={styles.searchIcon} size={18} />
@@ -82,7 +86,7 @@ const Directory = () => {
       </div>
 
       <section className={styles.section}>
-        <div className={styles.container}>
+        <div className={layout.listingContainer}>
           {filtered.length === 0 ? (
             <div className={styles.empty}>
               <p>No alumni match your search.</p>

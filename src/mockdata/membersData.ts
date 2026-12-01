@@ -20,11 +20,12 @@ import joshua from "../assets/images/png/directors/omeonu joshua.png";
 import anuoluwapo from "../assets/images/png/directors/Anuoluwapo Enitan Popoola.jpeg";
 import marycelestina from "../assets/images/png/directors/marycelestina-albert.jpg";
 import olisemeke from "../assets/images/png/directors/olisemeke-azuka.jpg";
+import nneka from "../assets/images/png/directors/nneka-favour-agadi.jpeg";
 import type { MemberProfile } from "../types";
 
 /**
  * Ordered strictly by hierarchy: President → Vice Presidents → Secretariat →
- * Treasury → Directors (by department) → Assistant Directors → Provost
+ * Treasury → Directors (by department) → Provost
  * Marshal → General Members.
  *
  * `rank` is a string (per the shared MemberProfile type) but holds a
@@ -266,39 +267,40 @@ export const allMembers: MemberProfile[] = [
     category: "directors",
   },
 
-  // ===== 6. ASSISTANT DIRECTORS =====
   {
     id: "marvelous-life-alegbemi",
     name: "Marvelous Life Alegbemi",
-    title: "Assistant Director of Institutional Advancement & Development",
+    title: "Director of Institutional Advancement & Development",
     profession: "Geologist | GIS Professional | SDGs Advocate",
     tenure: "2026 – 2028",
     image: marvelous,
     rank: "17",
     shortBio:
-      "Pioneer graduate with First Class Honours in Marine Geology. Assistant Director of Institutional Advancement & Development.",
+      "Pioneer graduate with First Class Honours in Marine Geology. Director of Institutional Advancement & Development.",
     fullBio:
-      "Marvelous Life Alegbemi is a geologist with a strong academic foundation and expertise in geoscience, geospatial analysis and map digitization, utilizing GIS knowledge to address human and environmental challenges, to support Sustainable Development Goals (SDGs). She is a refined problem-solver with good virtual administrative skills, and currently a Co-Director at Go Green Development Consultancy Ltd., contributing to project planning and stakeholder engagement.\n\nWithin the Nigeria Maritime University Alumni Association, Marvelous serves as the Assistant Director of Institutional Advancement & Development, and through her service, she remains dedicated to building stronger connections between alumni and the institution while creating opportunities that benefit current and future generations of students.\n\nHer interests include geospatial technologies, environmental sustainability, humanitarian services, education advancement, and community impact.",
+      "Marvelous Life Alegbemi is a geologist with a strong academic foundation and expertise in geoscience, geospatial analysis and map digitization, utilizing GIS knowledge to address human and environmental challenges, to support Sustainable Development Goals (SDGs). She is a refined problem-solver with good virtual administrative skills, and currently a Co-Director at Go Green Development Consultancy Ltd., contributing to project planning and stakeholder engagement.\n\nWithin the Nigeria Maritime University Alumni Association, Marvelous serves as the Director of Institutional Advancement & Development, and through her service, she remains dedicated to building stronger connections between alumni and the institution while creating opportunities that benefit current and future generations of students.\n\nHer interests include geospatial technologies, environmental sustainability, humanitarian services, education advancement, and community impact.",
     category: "directors",
   },
+
+  // ===== 6. DEPUTY DIRECTORS =====
   {
     id: "john-paul",
     name: "John Paul",
-    title: "Assistant Director of Welfare",
+    title: "Deputy Director of Welfare",
     profession: "Community Leader | Agripreneur",
     tenure: "2026 – 2028",
     image: john,
     rank: "18",
     shortBio:
-      "Dedicated community leader, agripreneur, and technology enthusiast serving as Assistant Director of Welfare.",
+      "Dedicated community leader, agripreneur, and technology enthusiast serving as Deputy Director of Welfare.",
     fullBio:
-      "John Paul is a graduate of the Nigerian Maritime University and currently serves as the Assistant Director of Welfare of the NMU Alumni Association. In this role, he is committed to promoting the well-being of alumni members, fostering unity, and supporting initiatives that strengthen the alumni community.\n\nBeyond his alumni leadership responsibilities, John is actively involved in agribusiness, with a strong focus on poultry farming and sustainable agricultural practices. He is also passionate about technology and innovation, particularly in developing digital solutions that address challenges within the agricultural sector.\n\nWith a blend of leadership, entrepreneurship, and a commitment to service, John continues to contribute meaningfully to both the alumni community and society at large. His vision is to empower people, encourage collaboration, and drive initiatives that create lasting value and opportunities for growth.",
-    category: "directors",
+      "John Paul is a graduate of the Nigerian Maritime University and currently serves as the Deputy Director of Welfare of the NMU Alumni Association. In this role, he is committed to promoting the well-being of alumni members, fostering unity, and supporting initiatives that strengthen the alumni community.\n\nBeyond his alumni leadership responsibilities, John is actively involved in agribusiness, with a strong focus on poultry farming and sustainable agricultural practices. He is also passionate about technology and innovation, particularly in developing digital solutions that address challenges within the agricultural sector.\n\nWith a blend of leadership, entrepreneurship, and a commitment to service, John continues to contribute meaningfully to both the alumni community and society at large. His vision is to empower people, encourage collaboration, and drive initiatives that create lasting value and opportunities for growth.",
+    category: "deputies",
   },
   {
     id: "ezekwe-chidimma-cynthia",
     name: "Ezekwe Chidimma Cynthia",
-    title: "Assistant Director, Mentorship and Student Relations",
+    title: "Deputy Director of Mentorship and Student Relations",
     profession: "Metering Engineer | Petroleum & Gas Engineer",
     tenure: "2026 – 2028",
     image: Chidimma,
@@ -307,12 +309,12 @@ export const allMembers: MemberProfile[] = [
       "Petroleum and Gas Engineer with experience in crude oil metering, custody transfer operations, hydrocarbon measurement, and production support.",
     fullBio:
       "Ezekwe Chidimma Cynthia is a Petroleum and Gas Engineer with practical experience in crude oil metering operations, hydrocarbon measurement systems, and custody transfer processes within the Nigerian oil and gas industry. She holds a Bachelor of Engineering (B.Eng.) degree in Petroleum and Gas Engineering from the Nigeria Maritime University.\n\nCurrently serving as a Metering Engineer with SeaQuest Upstream Service Limited, working on the Heirs Energy field, Chidimma is responsible for operating and maintaining LACT systems to ensure the accurate measurement and transfer of crude oil. A member of the Society of Petroleum Engineers (SPE), she is passionate about continuous learning, professional development, and contributing to safe and efficient energy operations.",
-    category: "directors",
+    category: "deputies",
   },
   {
     id: "anuoluwapo-enitan-popoola",
     name: "Anuoluwapo Enitan Popoola",
-    title: "Assistant Director of Communication and Media",
+    title: "Deputy Director of Communication and Media",
     profession: "Program Strategy & Execution | MERL",
     tenure: "2026 – 2028",
     image: anuoluwapo,
@@ -321,7 +323,21 @@ export const allMembers: MemberProfile[] = [
       "Program strategy and execution support practitioner at Mastercard Foundation, with experience in MERL, impact delivery, data and insights, and stakeholder engagement. Marine Geology graduate of Nigeria Maritime University.",
     fullBio:
       "Anuoluwapo Enitan Popoola is a program strategy and execution support practitioner at Mastercard Foundation with experience in Monitoring, Evaluation, Research and Learning (MERL), impact delivery, data and insights generation, stakeholder engagement, and ecosystem intelligence.\n\nA graduate of Marine Geology from the Nigeria Maritime University, he has contributed to initiatives that leverage evidence, research, and learning to strengthen program effectiveness and drive measurable outcomes for young people across Africa. His work spans program performance tracking, strategic planning, knowledge generation, and cross-functional collaboration, translating insights into actionable solutions that inform decision-making and enhance impact.\n\nPassionate about youth empowerment, sustainable development, and continuous learning, he is committed to helping individuals and institutions unlock potential, achieve meaningful results, and create lasting positive change.",
-    category: "directors",
+    category: "deputies",
+  },
+
+  {
+    id: "nneka-favour-agadi",
+    name: "Nneka Favour Agadi",
+    title: "Deputy Director for Education and Research",
+    profession: "Graduate Research Assistant | Marine Geology",
+    tenure: "—",
+    image: nneka,
+    shortBio:
+      "Graduate Research Assistant at the Kansas Geological Survey, University of Kansas, studying the Dakota Aquifer System.",
+    fullBio:
+      "Nneka Favour Agadi is a Graduate Research Assistant at the Kansas Geological Survey, University of Kansas, where she conducts research on the Dakota Aquifer System. Her research focuses on assessing depositional facies and developing a sequence stratigraphic framework to improve understanding of subsurface stratigraphic processes.\n\nShe holds a bachelor’s degree in Marine Geology from Nigeria Maritime University, Okerenkoko, Delta State, Nigeria.",
+    category: "deputies",
   },
 
   // ===== 7. PROVOST MARSHAL =====
@@ -356,6 +372,9 @@ export const allMembers: MemberProfile[] = [
     category: "members",
   },
 ];
+
+export const leadershipMembers = allMembers.filter((member) => member.category !== "deputies");
+export const deputyDirectors = allMembers.filter((member) => member.category === "deputies");
 
 export const getMemberById = (id: string): MemberProfile | undefined =>
   allMembers.find((m) => m.id === id);

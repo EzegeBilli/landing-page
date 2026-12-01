@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import Loader from "../../components/ui/loader/Loader";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -15,7 +16,7 @@ export default function Events() {
       <span className={styles.eyebrow}>The alumni calendar</span>
       <h1>Shared moments.<br /><em>Lasting connections.</em></h1>
       <p>Reconnect with your community through reunions, conversations and gatherings that bring our maritime network together.</p>
-      <div className={styles.heroActions}><a href="#event-calendar">Explore events <span aria-hidden="true">↓</span></a><Link to="/events/my-events">My events</Link></div>
+      <div className={styles.heroActions}><a href="#event-calendar">Explore events <ArrowDown size={16} aria-hidden="true" /></a><Link to="/events/my-events">My events</Link></div>
     </div></header>
     <div className={styles.container} id="event-calendar">
     <div className={styles.sectionHeading}><span className={styles.eyebrow}>01 / Come together</span><h2>Find your next gathering</h2><p>Browse the calendar. All event times are shown in Africa/Lagos.</p></div>

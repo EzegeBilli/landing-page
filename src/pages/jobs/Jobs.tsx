@@ -1,3 +1,4 @@
+import layout from "../../styles/CommunityPages.module.css";
 import { useMemo, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Plus, Search, X } from "lucide-react";
@@ -71,18 +72,21 @@ const Jobs = () => {
   };
 
   return (
-    <div className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <h1>Job Board</h1>
+    <div className={layout.page}>
+      <section className={layout.hero} aria-labelledby="jobs-title">
+        <div className={`${layout.heroInner} ${layout.listingHeroInner}`}>
+          <h1 id="jobs-title">Job <em>Board</em></h1>
           <p>
             Exclusive career opportunities shared by alumni and employers
             across the maritime industry.
           </p>
+          <div className={layout.heroActions}>
+            <a href="#browse-jobs">Browse jobs</a>
+          </div>
         </div>
       </section>
 
-      <div className={styles.controls}>
+      <div className={layout.listingControls} id="browse-jobs" tabIndex={-1}>
         <div className={styles.controlsInner}>
           <div className={styles.searchWrap}>
             <Search className={styles.searchIcon} size={18} />
@@ -96,14 +100,13 @@ const Jobs = () => {
             />
           </div>
 
-          <div className={styles.tabs} role="tablist">
+          <div className={styles.tabs} role="group" aria-label="Filter by job type">
             {TYPES.map((t) => (
               <button
                 key={t}
                 type="button"
-                role="tab"
-                aria-selected={type === t}
-                className={`${styles.tab} ${type === t ? styles.tabActive : ""}`}
+                aria-pressed={type === t}
+                className={styles.tab}
                 onClick={() => setType(t)}
               >
                 {t === "all" ? "All" : t}
@@ -118,7 +121,7 @@ const Jobs = () => {
       </div>
 
       <section className={styles.section}>
-        <div className={styles.container}>
+        <div className={layout.listingContainer}>
           {filtered.length === 0 ? (
             <div className={styles.empty}>
               <p>No jobs match your search.</p>

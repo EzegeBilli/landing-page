@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import AffiliationsSection from "../../components/pages/about-comps/affiliations-section/AffiliationsSection";
 import AimsObjectivesSection from "../../components/pages/about-comps/aims-objectives-section/AimsObjectivesSection";
 import ContactSection from "../../components/pages/about-comps/contact-section/ContactSection";
@@ -37,7 +38,7 @@ const About = () => {
             <h1 id="about-title">Our shared roots.<br /><em>An open horizon.</em></h1>
             <p>We are the graduates of Nigeria Maritime University, supporting one another, giving back to our university, and contributing to Nigeria’s maritime future.</p>
             <div className={styles.heroActions}>
-              <a href="#who-we-are" className={styles.heroPrimary}>Get to know us <span aria-hidden="true">↓</span></a>
+              <a href="#who-we-are" className={styles.heroPrimary}>Get to know us <ArrowDown size={16} aria-hidden="true" /></a>
               <Link to="/register" className={styles.heroSecondary}>Become a member</Link>
             </div>
           </div>

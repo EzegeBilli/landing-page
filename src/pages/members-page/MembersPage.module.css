@@ -24,13 +24,13 @@
 .spotlightImg { display:block; width:100%; height:100%; object-fit:contain; }
 .spotlightCard h3 { font-size:20px; font-weight:600; letter-spacing:-.025em; line-height:1.4; margin-bottom:8px; }
 .spotlightTitle { color:#876a1f; font-size:14px; line-height:1.6; margin-bottom:20px; }
-.spotlightCta { display:block; padding-top:16px; border-top:1px solid #dce2e7; font-size:13px; font-weight:600; }
+.spotlightCta { display:flex; align-items:center; gap:8px; padding-top:16px; border-top:1px solid #dce2e7; font-size:13px; font-weight:600; }
 .controls { background:#fff; border-top:1px solid #dce2e7; border-bottom:1px solid #dce2e7; }
 .controlsInner { max-width:1280px; margin:0 auto; padding:20px 40px; display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
 .searchWrap { position:relative; flex:1 1 260px; min-width:0; }
 .searchIcon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#4a5b6c; pointer-events:none; }
 .searchInput { width:100%; padding:12px 42px; border:1px solid #dce2e7; border-radius:4px; background:#f7f8f6; color:var(--primary); font-size:14px; }
-.clearBtn { position:absolute; right:8px; top:50%; transform:translateY(-50%); width:28px; height:28px; border:0; background:transparent; color:var(--primary); font-size:20px; cursor:pointer; }
+.clearBtn { display:grid; place-items:center; padding:0; position:absolute; right:8px; top:50%; transform:translateY(-50%); width:28px; height:28px; border:0; background:transparent; color:var(--primary); font-size:20px; cursor:pointer; }
 .tabs { display:flex; gap:4px; overflow-x:auto; }
 .tab { display:inline-flex; gap:8px; align-items:center; white-space:nowrap; padding:12px 10px; border:0; border-bottom:2px solid transparent; background:transparent; color:#4a5b6c; font-size:13px; cursor:pointer; }
 .tab:hover,.tabActive { color:var(--primary); border-bottom-color:var(--accent); }
@@ -51,7 +51,7 @@
 .role { color:#876a1f; font-size:13px; font-weight:600; line-height:1.6; margin-bottom:8px; }
 .profession { color:#4a5b6c; font-size:12px; line-height:1.6; margin-bottom:14px; }
 .bio { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; color:#4a5b6c; font-size:14px; line-height:1.7; margin-bottom:20px; }
-.cta { display:block; margin-top:auto; padding-top:16px; border-top:1px solid #dce2e7; color:var(--primary); font-size:13px; font-weight:600; }
+.cta { display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:16px; border-top:1px solid #dce2e7; color:var(--primary); font-size:13px; font-weight:600; }
 .empty { text-align:center; padding:48px 20px; color:#4a5b6c; }
 .empty button { margin-top:16px; padding:12px 20px; border:0; border-radius:4px; background:var(--primary); color:white; font-weight:600; cursor:pointer; }
 @media(max-width:1000px) { .tabs { order:3; width:100%; } }
@@ -77,3 +77,4 @@
   .facts > div { padding:20px 12px; }
   .facts dd { font-size:11px; }
 }
+.profileInitials { display:grid; place-items:center; width:100%; height:100%; aspect-ratio:1; background:#eef0ed; color:var(--primary); font:600 clamp(2rem,6vw,4rem)/1 "Poppins",sans-serif; }

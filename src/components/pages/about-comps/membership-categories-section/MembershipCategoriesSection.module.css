@@ -26,8 +26,8 @@
   transition: background 0.15s ease;
 }
 .cta:hover { background: #163a5f; }
-.cta span { transition: transform 0.15s ease; }
-.cta:hover span { transform: translateX(3px); }
+.cta svg { transition: transform 0.15s ease; }
+.cta:hover svg { transform: translateX(3px); }
 .footnote { margin: 0; font-size: 13px; line-height: 1.5; padding: 14px 0 0; border-top: 1px solid rgba(230, 207, 143, 0.3); color: #e6cf8f; }
 
 .honorary { background: var(--primary); color: #fff; border-left-color: var(--primary); }

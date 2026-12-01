@@ -5,11 +5,18 @@ import {
   Briefcase,
   Building2,
   Camera,
+  ChevronRight,
+  GraduationCap,
+  Handshake,
+  Landmark,
   LogOut,
   Mail,
   MapPin,
   Pencil,
   Phone,
+  Store,
+  UserRound,
+  UsersRound,
 } from "lucide-react";
 import styles from "./Profile.module.css";
 import { useAuth } from "../../context/auth/useAuth";
@@ -166,9 +173,17 @@ const Profile = () => {
     navigate("/login");
   };
 
+  const profileFields = [
+    { label: "Email address", value: user.email, Icon: Mail },
+    { label: "Current role", value: user.currentRole, Icon: Briefcase },
+    { label: "Company", value: user.company, Icon: Building2 },
+    { label: "Location", value: user.location, Icon: MapPin },
+    { label: "Phone", value: user.phone, Icon: Phone },
+  ];
+
   return (
     <div className={styles.page}>
-      <section className={styles.hero}>
+      <header className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.avatarWrap}>
             {user.avatar ? (
@@ -183,7 +198,7 @@ const Profile = () => {
               disabled={avatarUploading}
               aria-label={avatarUploading ? "Uploading profile picture" : "Change profile picture"}
             >
-              <Camera size={14} />
+              <Camera size={16} aria-hidden="true" />
             </button>
             <input
               ref={fileInputRef}
@@ -193,17 +208,19 @@ const Profile = () => {
               onChange={handleAvatarChange}
             />
           </div>
-          <div>
+          <div className={styles.identity}>
+            <p className={styles.eyebrow}>Member profile</p>
             <h1>{user.fullName}</h1>
-            <p className={styles.badgeRow}>
-              <span className={styles.badge}>{user.memberType}</span>
-              {user.isMentor && (
-                <span className={styles.mentorBadge}>Mentor</span>
-              )}
-              <span>
-                {user.discipline} · Class of {user.graduationYear}
-              </span>
-            </p>
+            <div className={styles.badgeRow}>
+              {user.memberType && <span className={styles.badge}>{user.memberType}</span>}
+              {user.isMentor && <span className={styles.mentorBadge}><Handshake size={14} aria-hidden="true" /> Mentor</span>}
+            </div>
+            {(user.discipline || user.graduationYear) && (
+              <p className={styles.education}>
+                <GraduationCap size={18} aria-hidden="true" />
+                <span>{[user.discipline, user.graduationYear && `Class of ${user.graduationYear}`].filter(Boolean).join(" / ")}</span>
+              </p>
+            )}
             {avatarUploading && (
               <Loader inline label="Uploading photo..." />
             )}
@@ -216,220 +233,225 @@ const Profile = () => {
             className={styles.logoutBtn}
             onClick={handleLogout}
           >
-            <LogOut size={16} /> Log Out
+            <LogOut size={16} aria-hidden="true" /> Log Out
           </button>
         </div>
-      </section>
+      </header>
 
       <div className={styles.container}>
         <div className={styles.grid}>
-          {/* Profile card */}
-          <div className={styles.card}>
-            <div className={styles.cardHeader}>
-              <h2>My Profile</h2>
-              {!editing && (
-                <button
-                  type="button"
-                  className={styles.editBtn}
-                  onClick={startEditing}
-                >
-                  <Pencil size={14} /> Edit
-                </button>
-              )}
-            </div>
-
-            {!editing ? (
-              <div className={styles.details}>
-                <p>
-                  <Mail size={16} /> {user.email}
-                </p>
-                {user.currentRole && (
-                  <p>
-                    <Briefcase size={16} /> {user.currentRole}
-                  </p>
-                )}
-                {user.company && (
-                  <p>
-                    <Building2 size={16} /> {user.company}
-                  </p>
-                )}
-                {user.location && (
-                  <p>
-                    <MapPin size={16} /> {user.location}
-                  </p>
-                )}
-                {user.phone && (
-                  <p>
-                    <Phone size={16} /> {user.phone}
-                  </p>
-                )}
-                <p className={styles.bio}>
-                  {user.bio || "No bio added yet. Click Edit to introduce yourself."}
-                </p>
-              </div>
-            ) : (
-              <form className={styles.form} onSubmit={handleSave}>
-                <div className={styles.field}>
-                  <label htmlFor="fullName">Full Name</label>
-                  <input
-                    id="fullName"
-                    value={form.fullName}
-                    onChange={(e) =>
-                      setForm({ ...form, fullName: e.target.value })
-                    }
-                  />
-                </div>
-
-                <div className={styles.row}>
-                  <div className={styles.field}>
-                    <label htmlFor="discipline">Discipline</label>
-                    <select
-                      id="discipline"
-                      value={form.discipline}
-                      onChange={(e) =>
-                        setForm({ ...form, discipline: e.target.value })
-                      }
-                    >
-                      <option value="">Select discipline</option>
-                      {form.discipline && !disciplineIsListed && (
-                        <option value={form.discipline}>{form.discipline}</option>
-                      )}
-                      {DISCIPLINE_GROUPS.map((g) => (
-                        <optgroup key={g.faculty} label={g.faculty}>
-                          {g.programmes.map((d) => (
-                            <option key={d} value={d}>{d}</option>
-                          ))}
-                        </optgroup>
-                      ))}
-                    </select>
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="graduationYear">Graduation Year</label>
-                    <select
-                      id="graduationYear"
-                      value={form.graduationYear}
-                      onChange={(e) =>
-                        setForm({ ...form, graduationYear: e.target.value })
-                      }
-                    >
-                      <option value="">Select year</option>
-                      {form.graduationYear && !yearIsListed && (
-                        <option value={form.graduationYear}>{form.graduationYear}</option>
-                      )}
-                      {GRADUATION_YEARS.map((y) => (
-                        <option key={y} value={y}>
-                          {y}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className={styles.row}>
-                  <div className={styles.field}>
-                    <label htmlFor="currentRole">Current Role</label>
-                    <input
-                      id="currentRole"
-                      value={form.currentRole}
-                      onChange={(e) =>
-                        setForm({ ...form, currentRole: e.target.value })
-                      }
-                      placeholder="e.g. Chief Engineer"
-                    />
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="company">Company</label>
-                    <input
-                      id="company"
-                      value={form.company}
-                      onChange={(e) =>
-                        setForm({ ...form, company: e.target.value })
-                      }
-                      placeholder="e.g. NLNG"
-                    />
-                  </div>
-                </div>
-
-                <div className={styles.row}>
-                  <div className={styles.field}>
-                    <label htmlFor="location">Location</label>
-                    <input
-                      id="location"
-                      value={form.location}
-                      onChange={(e) =>
-                        setForm({ ...form, location: e.target.value })
-                      }
-                      placeholder="e.g. Lagos, Nigeria"
-                    />
-                  </div>
-                  <div className={styles.field}>
-                    <label htmlFor="phone">Phone</label>
-                    <input
-                      id="phone"
-                      value={form.phone}
-                      onChange={(e) =>
-                        setForm({ ...form, phone: e.target.value })
-                      }
-                      placeholder="Optional"
-                    />
-                  </div>
-                </div>
-
-                <div className={styles.field}>
-                  <label htmlFor="bio">Bio</label>
-                  <textarea
-                    id="bio"
-                    rows={4}
-                    value={form.bio}
-                    onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                    placeholder="Tell fellow alumni about yourself…"
-                  />
-                </div>
-
-                {saveError && (
-                  <p className={styles.formError} role="alert">{saveError}</p>
-                )}
-
-                <div className={styles.formActions}>
+          <div className={styles.mainColumn}>
+            <section className={styles.card} aria-labelledby="profile-details-title">
+              <div className={styles.cardHeader}>
+                <h2 id="profile-details-title"><UserRound size={22} aria-hidden="true" /> Profile details</h2>
+                {!editing && (
                   <button
                     type="button"
-                    className={styles.cancelBtn}
-                    onClick={() => setEditing(false)}
-                    disabled={saving}
+                    className={styles.editBtn}
+                    onClick={startEditing}
                   >
-                    Cancel
+                    <Pencil size={16} aria-hidden="true" /> Edit profile
                   </button>
-                  <button type="submit" className={styles.saveBtn} disabled={saving}>
-                    {saving ? <Loader inline label="Saving…" /> : "Save Changes"}
-                  </button>
+                )}
+              </div>
+
+              {!editing ? (
+                <div>
+                  <dl className={styles.detailGrid}>
+                    {profileFields.map(({ label, value, Icon }) => (
+                      <div className={styles.detailItem} key={label}>
+                        <Icon size={18} aria-hidden="true" />
+                        <div>
+                          <dt>{label}</dt>
+                          <dd>{value || "Not added"}</dd>
+                        </div>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className={styles.bio}>
+                    <h3>About me</h3>
+                    <p>{user.bio || "Add a short bio to introduce yourself to fellow alumni."}</p>
+                  </div>
                 </div>
-              </form>
-            )}
+              ) : (
+                <form className={styles.form} onSubmit={handleSave}>
+                  <div className={styles.field}>
+                    <label htmlFor="fullName">Full Name</label>
+                    <input
+                      id="fullName"
+                      autoComplete="name"
+                      value={form.fullName}
+                      onChange={(e) =>
+                        setForm({ ...form, fullName: e.target.value })
+                      }
+                    />
+                  </div>
+
+                  <div className={styles.row}>
+                    <div className={styles.field}>
+                      <label htmlFor="discipline">Discipline</label>
+                      <select
+                        id="discipline"
+                        value={form.discipline}
+                        onChange={(e) =>
+                          setForm({ ...form, discipline: e.target.value })
+                        }
+                      >
+                        <option value="">Select discipline</option>
+                        {form.discipline && !disciplineIsListed && (
+                          <option value={form.discipline}>{form.discipline}</option>
+                        )}
+                        {DISCIPLINE_GROUPS.map((g) => (
+                          <optgroup key={g.faculty} label={g.faculty}>
+                            {g.programmes.map((d) => (
+                              <option key={d} value={d}>{d}</option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="graduationYear">Graduation Year</label>
+                      <select
+                        id="graduationYear"
+                        value={form.graduationYear}
+                        onChange={(e) =>
+                          setForm({ ...form, graduationYear: e.target.value })
+                        }
+                      >
+                        <option value="">Select year</option>
+                        {form.graduationYear && !yearIsListed && (
+                          <option value={form.graduationYear}>{form.graduationYear}</option>
+                        )}
+                        {GRADUATION_YEARS.map((y) => (
+                          <option key={y} value={y}>
+                            {y}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className={styles.row}>
+                    <div className={styles.field}>
+                      <label htmlFor="currentRole">Current Role</label>
+                      <input
+                        id="currentRole"
+                        value={form.currentRole}
+                        onChange={(e) =>
+                          setForm({ ...form, currentRole: e.target.value })
+                        }
+                        placeholder="e.g. Chief Engineer"
+                      />
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="company">Company</label>
+                      <input
+                        id="company"
+                        value={form.company}
+                        onChange={(e) =>
+                          setForm({ ...form, company: e.target.value })
+                        }
+                        placeholder="e.g. NLNG"
+                      />
+                    </div>
+                  </div>
+
+                  <div className={styles.row}>
+                    <div className={styles.field}>
+                      <label htmlFor="location">Location</label>
+                      <input
+                        id="location"
+                        value={form.location}
+                        onChange={(e) =>
+                          setForm({ ...form, location: e.target.value })
+                        }
+                        placeholder="e.g. Lagos, Nigeria"
+                      />
+                    </div>
+                    <div className={styles.field}>
+                      <label htmlFor="phone">Phone</label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        value={form.phone}
+                        onChange={(e) =>
+                          setForm({ ...form, phone: e.target.value })
+                        }
+                        placeholder="Optional"
+                      />
+                    </div>
+                  </div>
+
+                  <div className={styles.field}>
+                    <label htmlFor="bio">Bio</label>
+                    <textarea
+                      id="bio"
+                      rows={4}
+                      value={form.bio}
+                      onChange={(e) => setForm({ ...form, bio: e.target.value })}
+                      placeholder="Tell fellow alumni about yourself…"
+                    />
+                  </div>
+
+                  {saveError && (
+                    <p className={styles.formError} role="alert">{saveError}</p>
+                  )}
+
+                  <div className={styles.formActions}>
+                    <button
+                      type="button"
+                      className={styles.cancelBtn}
+                      onClick={() => setEditing(false)}
+                      disabled={saving}
+                    >
+                      Cancel
+                    </button>
+                    <button type="submit" className={styles.saveBtn} disabled={saving}>
+                      {saving ? <Loader inline label="Saving…" /> : "Save Changes"}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </section>
+
+            <section className={styles.card} aria-labelledby="network-links-title">
+              <h2 id="network-links-title">Explore the network</h2>
+              <div className={styles.quickLinks}>
+                <Link to="/directory"><UsersRound size={20} aria-hidden="true" /> Alumni Directory <ChevronRight size={16} aria-hidden="true" /></Link>
+                <Link to="/jobs"><Briefcase size={20} aria-hidden="true" /> Job Board <ChevronRight size={16} aria-hidden="true" /></Link>
+                <Link to="/business-directory"><Store size={20} aria-hidden="true" /> Business Directory <ChevronRight size={16} aria-hidden="true" /></Link>
+                <Link to="/leadership"><Landmark size={20} aria-hidden="true" /> Alumni Leadership <ChevronRight size={16} aria-hidden="true" /></Link>
+              </div>
+            </section>
           </div>
 
           {/* Sidebar */}
-          <div className={styles.sidebar}>
+          <aside className={styles.sidebar} aria-label="Mentorship">
             {/* Mentor settings */}
             <div className={styles.card}>
               <div className={styles.cardHeader}>
-                <h2>Mentor Settings</h2>
+                <h2><Handshake size={22} aria-hidden="true" /> Mentorship</h2>
                 {!mentorEditing && (
                   <button
                     type="button"
                     className={styles.editBtn}
                     onClick={startMentorEditing}
                   >
-                    <Pencil size={14} /> Edit
+                    <Pencil size={16} aria-hidden="true" /> Edit settings
                   </button>
                 )}
               </div>
 
               {!mentorEditing ? (
-                <div className={styles.details}>
+                <div>
+                  <span className={styles.availability} data-available={!!user.isMentor}>
+                    {user.isMentor ? "Available as a mentor" : "Mentoring inactive"}
+                  </span>
                   <p className={styles.mentorStatus}>
                     {user.isMentor
-                      ? "You're listed as a mentor. Alumni and cadets can request guidance from you."
-                      : "You're not listed as a mentor yet."}
+                      ? "Alumni and cadets can send you mentorship requests."
+                      : "Enable mentoring in your settings to offer guidance to alumni and cadets."}
                   </p>
                   {user.isMentor && user.mentorExpertise && (
                     <div className={styles.tags}>
@@ -493,19 +515,9 @@ const Profile = () => {
             </div>
 
             <MentorshipRequests userId={user.id} isMentor={!!user.isMentor} isDemo={isDemo} />
-
-            <div className={styles.card}>
-              <h2>Explore the Network</h2>
-              <div className={styles.quickLinks}>
-                <Link to="/directory">Alumni Directory</Link>
-                <Link to="/jobs">Job Board</Link>
-                <Link to="/business-directory">Business Directory</Link>
-                <Link to="/leadership">Alumni Leadership</Link>
-              </div>
-            </div>
-          </div>
+          </aside>
         </div>
-        <div style={{ marginTop: "2rem" }}>
+        <div className={styles.membership}>
           <DemoMembership />
         </div>
       </div>

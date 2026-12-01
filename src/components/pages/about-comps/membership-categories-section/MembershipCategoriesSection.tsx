@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import shared from "../aboutShared.module.css";
 import styles from "./MembershipCategoriesSection.module.css";
@@ -81,7 +82,7 @@ const MembershipCategoriesSection = () => {
 
               <div className={styles.action}>
                 {t.cta ? (
-                  <Link to="/register" className={styles.cta}>{t.cta}<span aria-hidden="true">→</span></Link>
+                  <Link to="/register" className={styles.cta}>{t.cta}<ArrowRight size={16} aria-hidden="true" /></Link>
                 ) : (
                   <p className={styles.footnote}>{t.footnote}</p>
                 )}

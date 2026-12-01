@@ -1,32 +1,3 @@
-.page {
-  min-height: 100vh;
-  background: var(--background);
-}
-
-.hero {
-  background: linear-gradient(145deg, var(--primary) 0%, #162a4a 55%, #1e3a5f 100%);
-  color: #fff;
-  padding: 7rem 1.5rem 3.5rem;
-  text-align: center;
-}
-
-.heroInner {
-  max-width: 720px;
-  margin: 0 auto;
-}
-
-.hero h1 {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.hero p {
-  font-size: 1.15rem;
-  opacity: 0.85;
-  line-height: 1.6;
-}
-
 .becomeMentorBanner {
   max-width: 1200px;
   margin: 1.5rem auto 0;
@@ -45,6 +16,9 @@
 }
 
 .becomeMentorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--teal);
@@ -55,22 +29,8 @@
   text-decoration: underline;
 }
 
-.controls {
-  background: var(--card);
-  border-bottom: 1px solid var(--muted);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-}
-
 .controlsInner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.85rem 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  composes: listingControlsInner from "../../styles/CommunityPages.module.css";
 }
 
 .filterLabel {
@@ -142,31 +102,8 @@
 }
 
 .tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.95rem;
-  border: 1px solid var(--muted);
-  border-radius: 999px;
-  background: var(--card);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted-foreground);
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
+  composes: listingTab from "../../styles/CommunityPages.module.css";
   flex-shrink: 0;
-}
-
-.tab:hover {
-  border-color: var(--accent);
-  color: var(--foreground);
-}
-
-.tabActive {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-foreground);
 }
 
 .count {
@@ -178,14 +115,14 @@
   border-radius: 999px;
 }
 
-.tabActive .count {
+.tab[aria-pressed="true"] .count {
   background: rgba(201, 168, 76, 0.25);
-  color: var(--accent);
+  color: var(--primary);
 }
 
 @media (max-width: 560px) {
   .controlsInner {
-    padding: 0.75rem 1rem;
+    padding-block: 0.75rem;
     gap: 0.6rem;
   }
 
@@ -196,12 +133,6 @@
 
 .section {
   padding: 2.5rem 0 5rem;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
 }
 
 .grid {

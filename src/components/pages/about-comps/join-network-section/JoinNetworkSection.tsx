@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import styles from "./JoinNetworkSection.module.css";
 
@@ -15,7 +16,7 @@ const JoinNetworkSection = () => {
             graduates, access career opportunities, and help shape the future of Nigeria’s blue economy.
           </p>
           <div className={styles.buttons}>
-            <Link to="/register" className={styles.primary}>Register now <span aria-hidden="true">→</span></Link>
+            <Link to="/register" className={styles.primary}>Register now <ArrowRight size={16} aria-hidden="true" /></Link>
             <a href="#membership" className={styles.secondary}>Compare membership</a>
           </div>
         </div>

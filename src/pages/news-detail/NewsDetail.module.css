@@ -17,6 +17,8 @@
 .primaryBtn {
   margin-top: 0.75rem;
   display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 0.7rem 1.4rem;
   background: var(--primary);
   color: var(--primary-foreground);

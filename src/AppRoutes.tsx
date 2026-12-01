@@ -10,6 +10,7 @@ import MyEvents from "./pages/events/MyEvents";
 import PendingApproval from "./pages/pending-approval/PendingApproval";
 import NotFound from "./pages/not-found/NotFound";
 import MembersPage from "./pages/members-page/MembersPage";
+import DeputyDirectorsPage from "./pages/members-page/DeputyDirectorsPage";
 import MemberDetailPage from "./pages/member-detail-page/MemberDetailPage";
 import News from "./pages/news/News";
 import NewsDetail from "./pages/news-detail/NewsDetail";
@@ -46,6 +47,8 @@ const AppRoutes = () => {
 
         {/* Single member detail */}
         <Route path="/leadership/:id" element={<MemberDetailPage />} />
+        <Route path="/deputy-directors" element={<DeputyDirectorsPage />} />
+        <Route path="/deputy-directors/:id" element={<MemberDetailPage deputyProfile />} />
 
         <Route path="/news" element={<News />} />
         <Route path="/news/:id" element={<NewsDetail />} />

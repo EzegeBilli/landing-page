@@ -1,7 +1,7 @@
 import layout from "../../styles/CommunityPages.module.css";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search } from "lucide-react";
+import { ArrowDown, Search } from "lucide-react";
 import styles from "./News.module.css";
 import NewsCard from "../../components/pages/news-comps/news-card/NewsCard";
 import { NEWS } from "../../components/pages/news-comps/news-list/newsData";
@@ -53,7 +53,7 @@ const News = () => {
             <span className={layout.eyebrow}>News &amp; Blog</span>
             <h1 id="news-title">Our community.<br /><em>Our stories.</em></h1>
             <p>Stories, updates and career milestones from the Nigeria Maritime University Alumni Network.</p>
-            <div className={layout.heroActions}><a href="#news-stories">Explore stories <span aria-hidden="true">&darr;</span></a><Link to="/gallery">View our gallery</Link></div>
+            <div className={layout.heroActions}><a href="#news-stories">Explore stories <ArrowDown size={16} aria-hidden="true" /></a><Link to="/gallery">View our gallery</Link></div>
           </div>
           {featured && <article className={styles.heroFeature}>
             <Link to={`/news/${featured.id}`} className={styles.featureImageLink} tabIndex={-1} aria-hidden="true"><img src={featured.image} alt="" fetchPriority="high" /></Link>

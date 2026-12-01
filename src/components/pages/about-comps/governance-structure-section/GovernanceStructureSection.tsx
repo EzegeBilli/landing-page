@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import shared from "../aboutShared.module.css";
 import styles from "./GovernanceStructureSection.module.css";
@@ -62,7 +63,7 @@ const GovernanceStructureSection = () => {
         </div>
 
         <p className={styles.footer}>
-          For current office holders, see the <Link to="/leadership">Leadership page <span aria-hidden="true">→</span></Link>
+          For current office holders, see the <Link to="/leadership">Leadership page <ArrowRight size={16} aria-hidden="true" /></Link>
         </p>
       </div>
     </section>

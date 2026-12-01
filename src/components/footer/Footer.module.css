@@ -178,6 +178,9 @@
 }
 
 .officialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #cbd5e1;
   font-weight: 500;
   text-decoration: underline;

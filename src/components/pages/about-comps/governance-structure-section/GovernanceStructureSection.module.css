@@ -28,6 +28,7 @@
 
 .footer { margin: 40px 0 0; font-size: 14px; color: #4a5b6c; }
 .footer a { color: var(--primary); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+.footer a svg { display:inline-block; vertical-align:middle; }
 .footer a:hover { border-bottom-width: 2px; }
 
 @media (max-width: 960px) {

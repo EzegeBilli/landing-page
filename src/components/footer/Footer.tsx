@@ -1,3 +1,4 @@
+import { ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import styles from "./Footer.module.css";
 
@@ -126,7 +127,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className={styles.officialLink}
             >
-              Visit Official NMU Website →
+              Visit Official NMU Website <ExternalLink size={16} aria-hidden="true" />
             </a>
           </div>
         </div>

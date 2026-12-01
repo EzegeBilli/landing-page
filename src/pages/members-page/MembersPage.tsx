@@ -1,9 +1,11 @@
+import { ArrowDown, ArrowRight, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import layout from "../../styles/CommunityPages.module.css";
 import { Link } from "react-router-dom";
 import styles from "./MembersPage.module.css";
 import type { MemberProfile } from "../../types";
-import { allMembers } from "../../mockdata/membersData";
+import { leadershipMembers } from "../../mockdata/membersData";
+import MemberCard from "./MemberCard";
 
 type CategoryFilter = "all" | "executive" | "directors" | "members";
 type SortOption = "role" | "name-asc" | "name-desc";
@@ -34,14 +36,14 @@ const MembersPage = () => {
 
   const spotlight = useMemo(
     () =>
-      [...allMembers]
+      [...leadershipMembers]
         .filter((m) => rankOf(m) <= SPOTLIGHT_RANK_CUTOFF)
         .sort((a, b) => rankOf(a) - rankOf(b)),
     [],
   );
 
   const filtered = useMemo(() => {
-    let list: MemberProfile[] = [...allMembers];
+    let list: MemberProfile[] = [...leadershipMembers];
 
     if (category !== "all") {
       list = list.filter((m) => m.category === category);
@@ -69,10 +71,10 @@ const MembersPage = () => {
 
   const counts = useMemo(
     () => ({
-      all: allMembers.length,
-      executive: allMembers.filter((m) => m.category === "executive").length,
-      directors: allMembers.filter((m) => m.category === "directors").length,
-      members: allMembers.filter((m) => m.category === "members").length,
+      all: leadershipMembers.length,
+      executive: leadershipMembers.filter((m) => m.category === "executive").length,
+      directors: leadershipMembers.filter((m) => m.category === "directors").length,
+      members: leadershipMembers.filter((m) => m.category === "members").length,
     }),
     [],
   );
@@ -87,20 +89,21 @@ const MembersPage = () => {
             <h1 id="leadership-title">United in service.<br /><em>Leading together.</em></h1>
             <p>Meet the elected officers, directors and members guiding the Nigeria Maritime University Alumni Association.</p>
             <div className={layout.heroActions}>
-              <a href="#executive-leadership">Meet our leaders <span aria-hidden="true">&darr;</span></a>
+              <a href="#executive-leadership">Meet our leaders <ArrowDown size={16} aria-hidden="true" /></a>
               <a href="#leadership-directory">Explore the directory</a>
+              <Link to="/deputy-directors">Deputy Directors</Link>
             </div>
           </div>
           {spotlight[0] && <figure className={styles.heroPortrait}>
             <img src={spotlight[0].image} alt={spotlight[0].name} fetchPriority="high" />
-            <figcaption><span>{spotlight[0].title} / {spotlight[0].tenure}</span><Link to={`/leadership/${spotlight[0].id}`}>{spotlight[0].name} <span aria-hidden="true">&rarr;</span></Link></figcaption>
+            <figcaption><span>{spotlight[0].title} / {spotlight[0].tenure}</span><Link to={`/leadership/${spotlight[0].id}`}>{spotlight[0].name} <ArrowRight size={16} aria-hidden="true" /></Link></figcaption>
           </figure>}
         </div>
       </section>
 
       <div className={styles.factsWrap}><dl className={styles.facts}>
         <div><dt>{counts.all}</dt><dd>Leaders &amp; members</dd></div>
-        <div><dt>{counts.executive}</dt><dd>Executive Council members</dd></div>
+        <div><dt>{counts.executive}</dt><dd>Executive officers</dd></div>
         <div><dt>{counts.directors}</dt><dd>Directors serving our network</dd></div>
       </dl></div>
 
@@ -125,7 +128,7 @@ const MembersPage = () => {
                 </div>
                 <h3>{m.name}</h3>
                 <p className={styles.spotlightTitle}>{m.title}</p>
-                <span className={styles.spotlightCta}>View profile →</span>
+                <span className={styles.spotlightCta}>View profile <ArrowRight size={16} aria-hidden="true" /></span>
               </Link>
             ))}
           </div>
@@ -168,7 +171,7 @@ const MembersPage = () => {
                 onClick={() => setSearch("")}
                 aria-label="Clear search"
               >
-                ×
+                <X size={16} aria-hidden="true" />
               </button>
             )}
           </div>
@@ -209,7 +212,7 @@ const MembersPage = () => {
       {/* Results meta */}
       <div className={styles.meta}>
         <p role="status" aria-live="polite">
-          Showing <strong>{filtered.length}</strong> of {allMembers.length}{" "}
+          Showing <strong>{filtered.length}</strong> of {leadershipMembers.length}{" "}
           members
           {search && (
             <>
@@ -246,52 +249,6 @@ const MembersPage = () => {
         </div>
       </section>
     </div>
-  );
-};
-
-/* ---------- Card component ---------- */
-const MemberCard = ({
-  member,
-  index,
-}: {
-  member: MemberProfile;
-  index: number;
-}) => {
-  const categoryLabel =
-    member.category === "executive"
-      ? "Executive"
-      : member.category === "directors"
-        ? "Director"
-        : "Member";
-
-  return (
-    <Link
-      to={`/leadership/${member.id}`}
-      className={styles.card}
-      style={{ "--i": index } as React.CSSProperties}
-    >
-      <div className={styles.imageWrapper}>
-        <img
-          src={member.image}
-          alt={member.name}
-          className={styles.image}
-          loading="lazy"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src =
-              "/images/placeholder-avatar.png";
-          }}
-        />
-        <span className={styles.cardBadge}>{categoryLabel}</span>
-      </div>
-
-      <div className={styles.content}>
-        <h3 className={styles.name}>{member.name}</h3>
-        <p className={styles.role}>{member.title}</p>
-        <p className={styles.profession}>{member.profession}</p>
-        <p className={styles.bio}>{member.shortBio}</p>
-        <span className={styles.cta}>View full profile →</span>
-      </div>
-    </Link>
   );
 };
 

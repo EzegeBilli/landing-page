@@ -1,3 +1,4 @@
+import layout from "../../styles/CommunityPages.module.css";
 import { useMemo, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Plus, Search, X } from "lucide-react";
@@ -82,21 +83,26 @@ const BusinessDirectory = () => {
   };
 
   return (
-    <div className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <h1>Business Directory</h1>
+    <div className={layout.page}>
+      <section className={layout.hero} aria-labelledby="businesses-title">
+        <div className={`${layout.heroInner} ${layout.listingHeroInner}`}>
+          <h1 id="businesses-title">Business <em>Directory</em></h1>
           <p>
             Discover and support businesses owned by NMU alumni — and meet the
             partners who sponsor our network.
           </p>
+          <div className={layout.heroActions}>
+            <a href="#browse-businesses">Browse businesses</a>
+          </div>
         </div>
       </section>
 
       {/* Sponsors */}
-      <section className={styles.sponsorsSection}>
-        <div className={styles.container}>
-          <h2 className={styles.sponsorsHeading}>Our Partners &amp; Sponsors</h2>
+      <section className={styles.sponsorsSection} aria-labelledby="sponsors-title">
+        <div className={layout.sectionIntro}>
+          <h2 id="sponsors-title">Our Partners &amp; Sponsors</h2>
+        </div>
+        <div className={layout.listingContainer}>
           <div className={styles.sponsorsGrid}>
             {SPONSORS.map((sponsor) => (
               <div key={sponsor.id} className={styles.sponsorCard}>
@@ -110,7 +116,7 @@ const BusinessDirectory = () => {
       </section>
 
       {/* Alumni businesses */}
-      <div className={styles.controls}>
+      <div className={layout.listingControls} id="browse-businesses" tabIndex={-1}>
         <div className={styles.controlsInner}>
           <div className={styles.searchWrap}>
             <Search className={styles.searchIcon} size={18} />
@@ -147,13 +153,28 @@ const BusinessDirectory = () => {
         </div>
       </div>
 
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <h2 className={styles.directoryHeading}>Alumni Business Directory</h2>
+      <section className={styles.section} aria-labelledby="alumni-businesses">
+        <div className={layout.listingContainer}>
+          <div className={styles.resultsHeader}>
+            <h2 className={styles.directoryHeading} id="alumni-businesses">Alumni Businesses</h2>
+            <p role="status">{filtered.length} {filtered.length === 1 ? "business" : "businesses"}</p>
+          </div>
 
           {filtered.length === 0 ? (
             <div className={styles.empty}>
-              <p>No businesses match your search.</p>
+              <p>No businesses match your filters.</p>
+              {(search || category !== "all") && (
+                <button
+                  type="button"
+                  className={layout.listingAction}
+                  onClick={() => {
+                    setSearch("");
+                    setCategory("all");
+                  }}
+                >
+                  Clear filters
+                </button>
+              )}
             </div>
           ) : (
             <div className={styles.grid}>
