@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../context/auth/useAuth";
 import { MEMBERSHIP_CATEGORIES, MEMBERSHIP_DUES, formatDues } from "../../constants/Membership";
 import type { DemoDuesPayment, MembershipCategory } from "../../types";
@@ -13,11 +13,20 @@ export default function DemoMembership() {
   const [diaspora, setDiaspora] = useState(false);
   const [checkout, setCheckout] = useState(false);
   const [message, setMessage] = useState("");
-  if (user?.id !== "demo-user") return null;
+  const [now, setNow] = useState(Date.now);
+  const isDemoUser = user?.id === "demo-user";
+
+  useEffect(() => {
+    if (!isDemoUser) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [isDemoUser]);
+
+  if (!isDemoUser) return null;
 
   const category = user.demoMembershipCategory ?? "Full";
   const payments = user.demoDuesPayments ?? [];
-  const activePayment = payments.find(payment => payment.category === category && new Date(payment.validUntil).getTime() > Date.now());
+  const activePayment = payments.find(payment => payment.category === category && new Date(payment.validUntil).getTime() > now);
   const exempt = category === "Honorary";
   const currency = category === "Full" && diaspora ? "USD" : "NGN";
   const amount = currency === "USD" ? MEMBERSHIP_DUES.Full.USD : MEMBERSHIP_DUES[category].NGN;
@@ -41,6 +50,7 @@ export default function DemoMembership() {
       category, amount, currency,
       paidAt: paidAt.toISOString(), validUntil: validUntil.toISOString(),
     };
+    setNow(paidAt.getTime());
     updateProfile({ demoDuesPayments: [payment, ...payments] });
     setCheckout(false);
     setMessage("Demo payment completed. No money was charged.");
