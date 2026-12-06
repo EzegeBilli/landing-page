@@ -1,15 +1,21 @@
-﻿import { useId } from "react";
+﻿import { useId, useState } from "react";
 import { Link } from "react-router-dom";
-import { Building2, MapPin } from "lucide-react";
+import { Building2, MapPin, Star } from "lucide-react";
 import styles from "./BusinessCard.module.css";
-import type { BusinessListing } from "../../../../types";
+import { businessInitials, ownerLine, type Business } from "../../../../api/businesses";
 
 interface Props {
-  business: BusinessListing;
+  business: Business;
+  /** Display label for the business's category. */
+  categoryLabel?: string;
 }
 
-const BusinessCard = ({ business }: Props) => {
+const BusinessCard = ({ business, categoryLabel }: Props) => {
   const titleId = useId();
+  const [logoFailed, setLogoFailed] = useState(false);
+  const owner = ownerLine(business.owner);
+  const location = business.location?.trim();
+  const description = business.description?.trim();
 
   return (
     <article className={styles.card}>
@@ -25,25 +31,34 @@ const BusinessCard = ({ business }: Props) => {
           />
         )}
       </div>
+      {business.isFeatured && (
+        <span className={styles.featured}><Star size={12} aria-hidden="true" /> Featured</span>
+      )}
       <div className={styles.body}>
-        {business.logo && (
+        {business.logo && !logoFailed ? (
           <img
             key={business.logo}
             src={business.logo}
             alt=""
             className={styles.logo}
             loading="lazy"
-            onError={(event) => { event.currentTarget.hidden = true; }}
+            onError={() => setLogoFailed(true)}
           />
+        ) : (
+          <span className={`${styles.logo} ${styles.logoPlaceholder}`} aria-hidden="true">
+            {businessInitials(business.businessName)}
+          </span>
         )}
-        <p className={styles.category}>{business.category}</p>
+        {categoryLabel && <p className={styles.category}>{categoryLabel}</p>}
         <h3 id={titleId} className={styles.name}>{business.businessName}</h3>
-        <p className={styles.location}>
-          <MapPin size={16} aria-hidden="true" /> {business.location}
-        </p>
-        <p className={styles.description}>{business.description}</p>
+        {location && (
+          <p className={styles.location}>
+            <MapPin size={16} aria-hidden="true" /> {location}
+          </p>
+        )}
+        {description && <p className={styles.description}>{description}</p>}
         <div className={styles.footer}>
-          <span className={styles.owner}>{business.ownerName}</span>
+          {owner && <span className={styles.owner}>{owner}</span>}
           <Link
             to={`/business-directory/${business.id}`}
             className={styles.cta}

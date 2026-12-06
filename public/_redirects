@@ -1,3 +1,5 @@
+# Send the Netlify subdomain to the canonical domain.
+https://super-taffy-3049ec.netlify.app/* https://nmuaa.org/:splat 301!
 /news/:slug  /news-entry.html  200
 /events/:id  /event-entry.html  200
 /business-directory/:id  /business-entry.html  200

@@ -3,6 +3,7 @@ import { apiRequest } from "./client";
 /**
  * Fields accepted by PATCH /api/users/me. The backend rejects anything else
  * (email, userType, membershipType, role, chapter, avatar, mentor settings).
+ * `showInDirectory` controls whether the user is listed in GET /api/directory.
  * Nullable fields are cleared by sending `null`.
  */
 export interface ProfileUpdatePayload {
@@ -14,6 +15,7 @@ export interface ProfileUpdatePayload {
   location?: string | null;
   phone?: string | null;
   bio?: string | null;
+  showInDirectory?: boolean;
 }
 
 export interface MentorSettingsPayload {

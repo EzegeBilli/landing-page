@@ -44,7 +44,7 @@ try {
   await writePage("404.html", pageMetadata("/404"), renderPage("/404"));
   await writePage("news-entry.html", entryMetadata("/news"));
   await writePage("event-entry.html", entryMetadata("/events"));
-  await writePage("business-entry.html", { ...entryMetadata("/business-directory"), noindex: true });
+  await writePage("business-entry.html", entryMetadata("/business-directory"));
 
   const sitemap = publicPages.map(({ path }) => `  <url><loc>${new URL(path, siteOrigin).href}</loc></url>`);
   await writeFile(resolve(output, "sitemap.xml"), [

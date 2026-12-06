@@ -388,6 +388,13 @@
   cursor: pointer;
 }
 
+.toggleHelp {
+  margin: 0.35rem 0 0 calc(17px + 0.6rem);
+  font-size: 0.82rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
 /* ---------- requests received ---------- */
 .receivedList {
   display: flex;
@@ -499,6 +506,31 @@
 .status.declined {
   background: rgba(212, 24, 61, 0.1);
   color: var(--destructive);
+}
+
+.status.inProgress {
+  background: rgba(10, 37, 64, 0.1);
+  color: var(--primary);
+}
+
+/* ---------- business requests ---------- */
+.requestBusiness {
+  font-weight: 500;
+}
+
+.requestDate {
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}
+
+.adminNote {
+  padding: 0.6rem 0.75rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--background);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--foreground);
 }
 
 .sidebarLink {

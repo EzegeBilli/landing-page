@@ -10,6 +10,7 @@ const { ApiError, SESSION_EXPIRED_EVENT, setAccessToken, hasAccessToken } = awai
 const profile = await import(await loadTsModule("src/api/profile.ts"));
 const mentorship = await import(await loadTsModule("src/api/mentorship.ts"));
 const { profilePatch } = await import(await loadTsModule("src/api/profilePatch.ts"));
+const directory = await import(await loadTsModule("src/api/directory.ts"));
 
 const originalFetch = globalThis.fetch;
 /** Installs a fetch mock that serves `handlers` in order and records each call. */
@@ -71,6 +72,10 @@ try {
   assert.deepEqual(profilePatch(current, { ...form, discipline: current.discipline, graduationYear: "", location: "", bio: "Hi" }), { graduationYear: null });
   const unchanged = { fullName: "Ada Obi", discipline: "B.Sc. Nautical Science", graduationYear: "2022", currentRole: "", company: "NLNG", location: "", phone: "", bio: "Hi" };
   assert.deepEqual(profilePatch(current, unchanged), {});
+  // Directory visibility: absent means listed; only a change is sent.
+  assert.deepEqual(profilePatch(current, { ...unchanged, showInDirectory: true }), {});
+  assert.deepEqual(profilePatch(current, { ...unchanged, showInDirectory: false }), { showInDirectory: false });
+  assert.deepEqual(profilePatch({ ...current, showInDirectory: false }, { ...unchanged, showInDirectory: true }), { showInDirectory: true });
   for (const key of Object.keys(profilePatch(current, form))) {
     assert.ok(!["email", "userType", "membershipType", "role", "avatarUrl", "isMentor"].includes(key));
   }
@@ -138,6 +143,26 @@ try {
   assert.equal(result.pagination.pages, 3);
   assert.equal("email" in result.items[0], false);
 
+  // ---- Alumni directory (public; data is an array, pagination at the top level) ----
+  const entry = { id: "507f1f77bcf86cd799439011", fullName: "Ada Okafor", avatarUrl: null, department: "Nautical Science",
+    graduationYear: 2022, currentRole: null, company: "Nigerian Navy", location: null };
+  calls = mockFetch(() => Response.json({ success: true, data: [entry], pagination: { total: 312, page: 2, limit: 24, pages: 13 } }));
+  const listed = await directory.listDirectory({ search: "ada", department: undefined, page: 2, limit: 24 });
+  const directoryQuery = new URL(calls[0].url).searchParams;
+  assert.equal(new URL(calls[0].url).pathname, "/api/directory");
+  assert.equal(bearer(calls[0]), undefined, "public endpoint: no token sent");
+  assert.equal(directoryQuery.get("search"), "ada");
+  assert.equal(directoryQuery.has("department"), false, "empty filters are omitted");
+  assert.equal(directoryQuery.get("page"), "2");
+  assert.equal(listed.items[0].fullName, "Ada Okafor");
+  assert.deepEqual(listed.pagination, { total: 312, page: 2, limit: 24, pages: 13 });
+
+  calls = mockFetch(ok(entry));
+  assert.equal((await directory.getDirectoryEntry("507f1f77bcf86cd799439011")).fullName, "Ada Okafor");
+  assert.equal(calls[0].url, `${API}/directory/507f1f77bcf86cd799439011`);
+  mockFetch(fail(404, "Alumnus not found"));
+  await assert.rejects(directory.getDirectoryEntry("missing"), (error) => error instanceof ApiError && error.status === 404);
+
   // ---- Mentorship requests ----
   calls = mockFetch(ok({ _id: "r1", status: "pending" }, "Mentorship request sent", 201));
   await mentorship.sendMentorshipRequest({ mentorId: mentor.id, message: "I would like guidance." });
@@ -182,7 +207,7 @@ try {
   assert.equal(mentorship.retryUnlessClientError(0, new ApiError("x", 503)), true);
   assert.equal(mentorship.retryUnlessClientError(2, new ApiError("x", 0)), false);
 
-  console.log("Profile & mentorship API checks passed (mocked): Bearer header on profile/avatar/mentor writes, field conversion, validation errors, token refresh + single retry, failed refresh, concurrent 401s, network errors, discovery filters, requests, statuses, and contact privacy.");
+  console.log("Profile & mentorship API checks passed (mocked): Bearer header on profile/avatar/mentor writes, field conversion, validation errors, token refresh + single retry, failed refresh, concurrent 401s, network errors, discovery filters, alumni directory, requests, statuses, and contact privacy.");
 } finally {
   globalThis.fetch = originalFetch;
 }

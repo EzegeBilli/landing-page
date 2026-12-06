@@ -18,7 +18,7 @@ export function Footer() {
           <div className={styles.logoSection}>
             <Link to="/" className={styles.logoLink}>
               <div className={styles.logoIcon}>
-                <img src={logo} alt="" />
+                <img src={logo} alt="NMU Alumni Network home" />
               </div>
             </Link>
 

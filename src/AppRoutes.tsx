@@ -15,6 +15,7 @@ import MemberDetailPage from "./pages/member-detail-page/MemberDetailPage";
 import News from "./pages/news/News";
 import NewsDetail from "./pages/news-detail/NewsDetail";
 import Gallery from "./pages/gallery/Gallery";
+import SpotlightDetail from "./pages/spotlight/SpotlightDetail";
 import Register from "./pages/register/Register";
 import Login from "./pages/login/Login";
 import VerifyEmail from "./pages/register/VerifyEmail";
@@ -53,6 +54,7 @@ const AppRoutes = () => {
         <Route path="/news" element={<News />} />
         <Route path="/news/:slug" element={<NewsDetail />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="/spotlight/:slug" element={<SpotlightDetail />} />
 
         <Route
           path="/profile"

@@ -27,6 +27,7 @@ import { toast } from "../../components/toast/toast";
 import type { PublicProfile } from "../../types";
 import DemoMembership from "./DemoMembership";
 import MentorshipRequests from "./MentorshipRequests";
+import BusinessRequests from "./BusinessRequests";
 
 // Limits enforced by PATCH /api/users/me/mentor.
 const MAX_EXPERTISE_TAGS = 10;
@@ -49,6 +50,7 @@ const formFromUser = (user: PublicProfile | null): ProfileFormValues => ({
   location: user?.location || "",
   phone: user?.phone || "",
   bio: user?.bio || "",
+  showInDirectory: user?.showInDirectory ?? true,
 });
 
 const Profile = () => {
@@ -179,6 +181,7 @@ const Profile = () => {
     { label: "Company", value: user.company, Icon: Building2 },
     { label: "Location", value: user.location, Icon: MapPin },
     { label: "Phone", value: user.phone, Icon: Phone },
+    { label: "Alumni directory", value: user.showInDirectory === false ? "Hidden" : "Listed", Icon: UsersRound },
   ];
 
   return (
@@ -394,6 +397,24 @@ const Profile = () => {
                     />
                   </div>
 
+                  <div className={styles.field}>
+                    <label className={styles.toggleRow}>
+                      <input
+                        type="checkbox"
+                        role="switch"
+                        checked={form.showInDirectory}
+                        onChange={(e) =>
+                          setForm({ ...form, showInDirectory: e.target.checked })
+                        }
+                        aria-describedby="showInDirectory-help"
+                      />
+                      Show me in the alumni directory
+                    </label>
+                    <p id="showInDirectory-help" className={styles.toggleHelp}>
+                      Other visitors can see your name, photo, programme, role, company and location.
+                    </p>
+                  </div>
+
                   {saveError && (
                     <p className={styles.formError} role="alert">{saveError}</p>
                   )}
@@ -414,6 +435,8 @@ const Profile = () => {
                 </form>
               )}
             </section>
+
+            <BusinessRequests userId={user.id} isDemo={isDemo} />
 
             <section className={styles.card} aria-labelledby="network-links-title">
               <h2 id="network-links-title">Explore the network</h2>

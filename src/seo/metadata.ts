@@ -1,12 +1,12 @@
 import socialPhoto from "../assets/images/gallery/gallery-14.jpg";
 import logo from "../assets/images/svg/Asset 7@2x.png";
 import { allMembers } from "../mockdata/membersData";
-import { BUSINESSES } from "../components/pages/business-comps/business-list/businessData";
+import { SPOTLIGHTS } from "../components/pages/home-comps/spotlight/spotlightData";
 
 const siteName = "NMU Alumni Network";
 const organizationName = "Nigeria Maritime University Alumni Association";
 export const siteOrigin = new URL(
-  import.meta.env.VITE_SITE_URL || "https://super-taffy-3049ec.netlify.app",
+  import.meta.env.VITE_SITE_URL || "https://nmuaa.org",
 ).origin;
 
 export interface PageMetadata {
@@ -71,15 +71,18 @@ export const publicPages = [
   page("/directory", "Alumni Directory", "Browse the Nigeria Maritime University alumni directory by name, discipline, role, or location."),
   page("/jobs", "Alumni Job Board", "Browse jobs and internships shared on the Nigeria Maritime University alumni job board."),
   page("/business-directory", "Alumni Business Directory", "Browse businesses and services in the Nigeria Maritime University alumni community."),
+  ...Object.values(SPOTLIGHTS).filter((person) => !person.comingSoon).map((person) => ({
+    ...page(
+      `/spotlight/${person.slug}`,
+      `${person.type} of the Month${person.name ? `: ${person.name}` : ""}`,
+      `${person.name ?? "Meet our honoree"}, ${person.type} of the Month for ${person.month} at the Nigeria Maritime University Alumni Association.`,
+    ),
+    image: person.photo,
+  })),
   ...allMembers.map((member) => page(
     `/${member.category === "deputies" ? "deputy-directors" : "leadership"}/${member.id}`,
     member.name,
     `Meet ${member.name}, ${member.title} in the Nigeria Maritime University Alumni Association.`,
-  )),
-  ...BUSINESSES.map((business) => page(
-    `/business-directory/${business.id}`,
-    business.businessName,
-    business.description,
   )),
 ] as (PageMetadata & { path: string })[];
 

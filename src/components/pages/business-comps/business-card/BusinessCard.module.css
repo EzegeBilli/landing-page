@@ -131,3 +131,36 @@
   inset: 0;
   content: "";
 }
+
+/* Shown when a listing has no logo (or it fails to load) */
+.logoPlaceholder {
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.featured {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+/* Keeps "View details" on the right when there is no owner line */
+.footer .cta:first-child {
+  margin-left: auto;
+}

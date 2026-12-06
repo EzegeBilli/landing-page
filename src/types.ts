@@ -80,13 +80,21 @@ export interface GalleryImage {
 
 export interface SpotlightPerson {
   type: "Alumnus" | "Cadet";
+  /** Shareable address: /spotlight/<slug> and /#<slug> on the home page. */
+  slug: string;
   month: string;
-  name: string;
-  role: string;
-  discipline: string;
-  photo: string;
-  achievement: string;
-  quote: string;
+  /** No honoree yet: the card shows "Coming soon" with a blank picture. */
+  comingSoon?: boolean;
+  name?: string;
+  role?: string;
+  discipline?: string;
+  photo?: string;
+  photoAlt?: string;
+  /** Short text on the home page card. */
+  achievement?: string;
+  /** Full write-up on the "Read more" page (falls back to `achievement`). Blank lines separate paragraphs. */
+  story?: string;
+  quote?: string;
 }
 
 /* ========== Accounts (demo-only, browser-local) ========== */
@@ -121,6 +129,8 @@ export interface AuthUser {
   avatar?: string;
   isMentor?: boolean;
   mentorExpertise?: string[];
+  /** Listed in the public alumni directory. Undefined means listed (backend default). */
+  showInDirectory?: boolean;
   createdAt: string;
 }
 
@@ -152,19 +162,6 @@ export interface MentorProfile {
   isMember?: boolean;
 }
 
-/* ========== Alumni Directory ========== */
-
-export interface DirectoryAlumnus {
-  id: string;
-  name: string;
-  photo: string;
-  discipline: string;
-  graduationYear: string;
-  role: string;
-  company: string;
-  location: string;
-}
-
 /* ========== Job Board ========== */
 
 export type JobType = "Full-time" | "Part-time" | "Contract" | "Internship";
@@ -184,22 +181,7 @@ export interface JobListing {
   isUserSubmitted?: boolean;
 }
 
-/* ========== Business Directory & Sponsors ========== */
-
-export interface BusinessListing {
-  id: string;
-  businessName: string;
-  ownerName: string;
-  category: string;
-  description: string;
-  logo: string;
-  coverImage: string;
-  location: string;
-  phone?: string;
-  email?: string;
-  website?: string;
-  isUserSubmitted?: boolean;
-}
+/* ========== Sponsors ========== */
 
 export interface SponsorPartner {
   id: string;

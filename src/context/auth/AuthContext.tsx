@@ -38,6 +38,7 @@ function backendProfile(user: BackendUser): PublicProfile {
     avatar: user.avatarUrl ?? undefined,
     isMentor: user.isMentor ?? false,
     mentorExpertise: user.mentorExpertise ?? [],
+    showInDirectory: user.showInDirectory ?? true,
     createdAt: user.createdAt || "",
   };
 }
@@ -83,6 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     backendUserRef.current = null;
     setBackendUser(null);
     queryClient.removeQueries({ queryKey: ["mentorship"] });
+    queryClient.removeQueries({ queryKey: ["business-requests"] });
     void queryClient.cancelQueries({ queryKey: ["event-member"] });
     queryClient.removeQueries({ queryKey: ["event-member"] });
   }, [queryClient]);

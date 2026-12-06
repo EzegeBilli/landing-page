@@ -29,6 +29,8 @@ export interface BackendUser {
   avatarUrl?: string | null;
   isMentor?: boolean;
   mentorExpertise?: string[];
+  /** Listed in GET /api/directory. Treated as true when absent. */
+  showInDirectory?: boolean;
   createdAt?: string;
 }
 

@@ -22,7 +22,7 @@ const NewsCard = ({ article }: { article: PostSummary }) => {
 
         <div className={styles.footer}>
           <span className={styles.author}>{article.author?.fullName}</span>
-          <Link to={path} className={styles.link}>Read More <ArrowRight size={15} /></Link>
+          <Link to={path} className={styles.link}>Read More<span className={styles.visuallyHidden}>: {article.title}</span> <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
       </div>
     </article>

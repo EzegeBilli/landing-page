@@ -1,7 +1,7 @@
 import { createContext } from "react";
 import type { AuthUser, PublicProfile, RegisterInput } from "../../types";
 
-/** Editable profile fields as the form holds them (all strings). */
+/** Editable profile fields as the form holds them (strings, plus the directory switch). */
 export interface ProfileFormValues {
   fullName: string;
   discipline: string;
@@ -11,6 +11,7 @@ export interface ProfileFormValues {
   location: string;
   phone: string;
   bio: string;
+  showInDirectory: boolean;
 }
 
 export type ActionResult = { ok: true } | { ok: false; error: string };

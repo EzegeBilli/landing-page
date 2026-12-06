@@ -1,3 +1,10 @@
+// TODO: These names must match the backend's department list EXACTLY: registration and
+// profile edit store them as `department`, and GET /api/directory?department= and
+// GET /api/mentors filter by exact (case-insensitive) match. Confirm the final list with
+// the backend team. As of December 2026 the live backend stores the prefixed form below
+// ("B.Eng. Marine Engineering"); "Marine Engineering" matches no one. If the backend
+// renames departments, migrate existing records at the same time as this list.
+//
 // Undergraduate programmes of Nigeria Maritime University, Okerenkoko, grouped by faculty.
 // Source: ACADEMICS menu on the official site, https://nmu.edu.ng (checked November 2026).
 export const DISCIPLINE_GROUPS = [

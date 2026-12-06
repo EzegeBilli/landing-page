@@ -46,6 +46,76 @@
   color: rgba(255, 255, 255, .8);
 }
 
+.logoPlaceholder {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary);
+  font-size: .7rem;
+  vertical-align: middle;
+}
+
+.ownerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: rgba(201, 168, 76, .1);
+  font-size: .9rem;
+}
+
+.ownerBar p {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.ownerBar div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground);
+}
+
+.ownerBar button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.loadError {
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.loadError button {
+  margin-top: 16px;
+}
+
 .coverWrap {
   position: relative;
   display: grid;

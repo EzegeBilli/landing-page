@@ -6,6 +6,9 @@ import Spotlight from "../../components/pages/home-comps/spotlight/Spotlight";
 import StatsBar from "../../components/pages/home-comps/stats-bar/StatsBar";
 import UpcomingEvents from "../../components/pages/home-comps/upcoming-events/UpcomingEvents";
 
+// "Pioneers of Maritime Excellence" (featured alumni) is hidden for now. Set to true to show it again.
+const SHOW_FEATURED_ALUMNI = false;
+
 const Home = () => {
   return (
     <div>
@@ -13,7 +16,7 @@ const Home = () => {
       <StatsBar />
       <AboutNetwork />
       <Spotlight />
-      <FeaturedAlumni />
+      {SHOW_FEATURED_ALUMNI && <FeaturedAlumni />}
       <UpcomingEvents />
       <CallToAction />
     </div>

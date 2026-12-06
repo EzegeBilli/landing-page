@@ -10,9 +10,11 @@ export interface ProfileSnapshot {
   location?: string;
   phone?: string;
   bio?: string;
+  /** Undefined means listed (the backend default). */
+  showInDirectory?: boolean;
 }
 
-export type ProfileFormInput = Required<ProfileSnapshot>;
+export type ProfileFormInput = Required<Omit<ProfileSnapshot, "showInDirectory">> & { showInDirectory?: boolean };
 
 /**
  * Builds a PATCH /api/users/me body with only the fields that changed.
@@ -33,5 +35,8 @@ export function profilePatch(current: ProfileSnapshot, values: ProfileFormInput)
   optional.forEach((field) => {
     if (text(values[field]) !== (current[field] || null)) patch[field] = text(values[field]);
   });
+  if (values.showInDirectory !== undefined && values.showInDirectory !== (current.showInDirectory ?? true)) {
+    patch.showInDirectory = values.showInDirectory;
+  }
   return patch;
 }

@@ -136,8 +136,10 @@ async function send(path: string, { method = "GET", body, query, auth = true, wi
   });
   const qs = params.toString();
 
+  // FormData (file uploads) is sent as multipart: the browser sets its own Content-Type with the boundary.
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
   const headers: Record<string, string> = {};
-  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";
   if (auth && accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
   try {
@@ -146,7 +148,7 @@ async function send(path: string, { method = "GET", body, query, auth = true, wi
       method,
       credentials: withCredentials ? "include" : "same-origin",
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
       signal: AbortSignal.timeout(30000),
     });
   } catch {

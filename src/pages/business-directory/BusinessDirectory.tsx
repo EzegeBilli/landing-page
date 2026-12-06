@@ -1,85 +1,103 @@
 import layout from "../../styles/CommunityPages.module.css";
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Search, X } from "lucide-react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { ChevronLeft, ChevronRight, LogIn, Plus, Search } from "lucide-react";
 import styles from "./BusinessDirectory.module.css";
 import BusinessCard from "../../components/pages/business-comps/business-card/BusinessCard";
-import {
-  addBusiness,
-  getAllBusinesses,
-} from "../../components/pages/business-comps/business-list/businessStore";
+import BusinessRequestForm from "../../components/pages/business-comps/business-request-form/BusinessRequestForm";
 import { SPONSORS } from "../../components/pages/business-comps/sponsors/sponsorsData";
 import { useAuth } from "../../context/auth/useAuth";
+import { toast } from "../../components/toast/toast";
+import { retryUnlessClientError } from "../../api/mentorship";
+import {
+  businessKeys,
+  categoryLabel,
+  getBusinessCategories,
+  listBusinesses,
+  type BusinessFilters,
+} from "../../api/businesses";
 
-const emptyForm = {
-  businessName: "",
-  category: "",
-  description: "",
-  location: "",
-  phone: "",
-  email: "",
-  website: "",
-  coverImage: "",
-};
+// Partners & Sponsors section is hidden for now; the data stays in sponsorsData.ts.
+const SHOW_SPONSORS = false;
+
+const PAGE_SIZE = 20;
+const SEARCH_DEBOUNCE_MS = 400;
 
 const BusinessDirectory = () => {
-  const { user, isAuthenticated } = useAuth();
+  const { isAuthenticated, isDemo } = useAuth();
   const navigate = useNavigate();
 
-  const [businesses, setBusinesses] = useState(() => getAllBusinesses());
+  const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
+  const [page, setPage] = useState(1);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState(emptyForm);
+  const topRef = useRef<HTMLDivElement>(null);
 
-  const categories = useMemo(
-    () => ["all", ...Array.from(new Set(businesses.map((b) => b.category)))],
-    [businesses]
-  );
+  // Debounce typing so the search doesn't fire a request per keystroke.
+  useEffect(() => {
+    const next = searchInput.trim();
+    if (next === search) return;
+    const id = window.setTimeout(() => {
+      setSearch(next);
+      setPage(1);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => window.clearTimeout(id);
+  }, [searchInput, search]);
 
-  const filtered = useMemo(() => {
-    let list = businesses;
+  const categories = useQuery({
+    queryKey: businessKeys.categories,
+    queryFn: getBusinessCategories,
+    staleTime: 60 * 60 * 1000,
+    retry: retryUnlessClientError,
+  });
+  const categoryList = categories.data ?? [];
 
-    if (category !== "all") {
-      list = list.filter((b) => b.category === category);
-    }
+  const filters: BusinessFilters = {
+    search: search || undefined,
+    category: category === "all" ? undefined : category,
+    page,
+    limit: PAGE_SIZE,
+  };
+  const businesses = useQuery({
+    queryKey: businessKeys.list(filters),
+    queryFn: () => listBusinesses(filters),
+    placeholderData: keepPreviousData,
+    retry: retryUnlessClientError,
+  });
 
-    const q = search.trim().toLowerCase();
-    if (q) {
-      list = list.filter(
-        (b) =>
-          b.businessName.toLowerCase().includes(q) ||
-          b.category.toLowerCase().includes(q) ||
-          b.description.toLowerCase().includes(q) ||
-          b.location.toLowerCase().includes(q)
-      );
-    }
+  const items = businesses.data?.items ?? [];
+  const pagination = businesses.data?.pagination ?? null;
+  const hasFilters = !!search || category !== "all";
 
-    return list;
-  }, [businesses, search, category]);
+  const selectCategory = (value: string) => {
+    setCategory(value);
+    setPage(1);
+  };
 
-  const handleListBusinessClick = () => {
+  const clearFilters = () => {
+    setSearchInput("");
+    setSearch("");
+    setCategory("all");
+    setPage(1);
+  };
+
+  const goToPage = (next: number) => {
+    setPage(next);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const handleRequestClick = () => {
     if (!isAuthenticated) {
       navigate("/login", { state: { from: "/business-directory" } });
       return;
     }
+    if (isDemo) {
+      toast.error("Listing requests need a registered account. The demo account can't send them.");
+      return;
+    }
     setShowForm(true);
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!user) return;
-
-    const coverImage =
-      form.coverImage.trim() ||
-      `https://placehold.co/1200x675/0A2540/FFFFFF?text=${encodeURIComponent(
-        form.businessName
-      )}`;
-
-    addBusiness({ ...form, coverImage, ownerName: user.fullName });
-    setBusinesses(getAllBusinesses());
-    setForm(emptyForm);
-    setShowForm(false);
   };
 
   return (
@@ -88,8 +106,7 @@ const BusinessDirectory = () => {
         <div className={`${layout.heroInner} ${layout.listingHeroInner}`}>
           <h1 id="businesses-title">Business <em>Directory</em></h1>
           <p>
-            Discover and support businesses owned by NMU alumni — and meet the
-            partners who sponsor our network.
+            Discover and support businesses owned by NMU alumni.
           </p>
           <div className={layout.heroActions}>
             <a href="#browse-businesses">Browse businesses</a>
@@ -97,34 +114,36 @@ const BusinessDirectory = () => {
         </div>
       </section>
 
-      {/* Sponsors */}
-      <section className={styles.sponsorsSection} aria-labelledby="sponsors-title">
-        <div className={layout.sectionIntro}>
-          <h2 id="sponsors-title">Our Partners &amp; Sponsors</h2>
-        </div>
-        <div className={layout.listingContainer}>
-          <div className={styles.sponsorsGrid}>
-            {SPONSORS.map((sponsor) => (
-              <div key={sponsor.id} className={styles.sponsorCard}>
-                <img src={sponsor.logo} alt={sponsor.name} />
-                <span className={styles.sponsorName}>{sponsor.name}</span>
-                <span className={styles.sponsorTier}>{sponsor.tier} Partner</span>
-              </div>
-            ))}
+      {/* Sponsors: hidden for now. Set SHOW_SPONSORS to true to bring them back. */}
+      {SHOW_SPONSORS && (
+        <section className={styles.sponsorsSection} aria-labelledby="sponsors-title">
+          <div className={layout.sectionIntro}>
+            <h2 id="sponsors-title">Our Partners &amp; Sponsors</h2>
           </div>
-        </div>
-      </section>
+          <div className={layout.listingContainer}>
+            <div className={styles.sponsorsGrid}>
+              {SPONSORS.map((sponsor) => (
+                <div key={sponsor.id} className={styles.sponsorCard}>
+                  <img src={sponsor.logo} alt={sponsor.name} />
+                  <span className={styles.sponsorName}>{sponsor.name}</span>
+                  <span className={styles.sponsorTier}>{sponsor.tier} Partner</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Alumni businesses */}
-      <div className={layout.listingControls} id="browse-businesses" tabIndex={-1}>
+      <div className={layout.listingControls} id="browse-businesses" tabIndex={-1} ref={topRef}>
         <div className={styles.controlsInner}>
           <div className={styles.searchWrap}>
             <Search className={styles.searchIcon} size={18} />
             <input
               type="search"
               placeholder="Search businesses…"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
               className={styles.searchInput}
               aria-label="Search alumni businesses"
             />
@@ -132,13 +151,14 @@ const BusinessDirectory = () => {
 
           <select
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            onChange={(e) => selectCategory(e.target.value)}
             className={styles.select}
             aria-label="Filter by category"
           >
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c === "all" ? "All Categories" : c}
+            <option value="all">All Categories</option>
+            {categoryList.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
               </option>
             ))}
           </select>
@@ -146,9 +166,11 @@ const BusinessDirectory = () => {
           <button
             type="button"
             className={styles.listBtn}
-            onClick={handleListBusinessClick}
+            onClick={handleRequestClick}
           >
-            <Plus size={16} /> List Your Business
+            {isAuthenticated
+              ? <><Plus size={16} /> Request a listing</>
+              : <><LogIn size={16} /> Log in to request a listing</>}
           </button>
         </div>
       </div>
@@ -157,157 +179,93 @@ const BusinessDirectory = () => {
         <div className={layout.listingContainer}>
           <div className={styles.resultsHeader}>
             <h2 className={styles.directoryHeading} id="alumni-businesses">Alumni Businesses</h2>
-            <p role="status">{filtered.length} {filtered.length === 1 ? "business" : "businesses"}</p>
+            <p aria-live="polite">
+              {businesses.isSuccess && !businesses.isPlaceholderData && pagination && (
+                <>Showing <strong>{items.length}</strong> of {pagination.total} {pagination.total === 1 ? "business" : "businesses"}</>
+              )}
+            </p>
           </div>
 
-          {filtered.length === 0 ? (
+          {businesses.isPending ? (
+            <div className={styles.grid} role="status" aria-label="Loading businesses">
+              {Array.from({ length: 6 }, (_, i) => <SkeletonCard key={i} />)}
+            </div>
+          ) : businesses.isError ? (
+            <div className={styles.empty} role="alert">
+              <p>We couldn't load the business directory. Please check your connection and try again.</p>
+              <button type="button" className={layout.listingAction} onClick={() => void businesses.refetch()}>
+                Retry
+              </button>
+            </div>
+          ) : items.length === 0 ? (
             <div className={styles.empty}>
-              <p>No businesses match your filters.</p>
-              {(search || category !== "all") && (
-                <button
-                  type="button"
-                  className={layout.listingAction}
-                  onClick={() => {
-                    setSearch("");
-                    setCategory("all");
-                  }}
-                >
-                  Clear filters
-                </button>
+              {hasFilters ? (
+                <>
+                  <p>No businesses match your search.</p>
+                  <button type="button" className={layout.listingAction} onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                </>
+              ) : (
+                <p>No businesses are listed yet. Own a business? Request a listing to be featured here.</p>
               )}
             </div>
           ) : (
-            <div className={styles.grid}>
-              {filtered.map((business) => (
-                <BusinessCard key={business.id} business={business} />
+            <div className={styles.grid} aria-busy={businesses.isPlaceholderData}>
+              {items.map((business) => (
+                <BusinessCard
+                  key={business.id}
+                  business={business}
+                  categoryLabel={categoryLabel(business.category, categoryList)}
+                />
               ))}
             </div>
+          )}
+
+          {!businesses.isError && pagination && pagination.pages > 1 && items.length > 0 && (
+            <nav className={styles.pager} aria-label="Business directory pages">
+              <button
+                type="button"
+                onClick={() => goToPage(pagination.page - 1)}
+                disabled={pagination.page <= 1 || businesses.isPlaceholderData}
+              >
+                <ChevronLeft size={16} aria-hidden="true" /> Previous
+              </button>
+              <span>
+                Page {pagination.page} of {pagination.pages}
+              </span>
+              <button
+                type="button"
+                onClick={() => goToPage(pagination.page + 1)}
+                disabled={pagination.page >= pagination.pages || businesses.isPlaceholderData}
+              >
+                Next <ChevronRight size={16} aria-hidden="true" />
+              </button>
+            </nav>
           )}
         </div>
       </section>
 
       {showForm && (
-        <div className={styles.modalOverlay} onClick={() => setShowForm(false)}>
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className={styles.modalClose}
-              onClick={() => setShowForm(false)}
-              aria-label="Close"
-            >
-              <X size={20} />
-            </button>
-
-            <h2>List Your Business</h2>
-
-            <form className={styles.form} onSubmit={handleSubmit}>
-              <div className={styles.field}>
-                <label htmlFor="businessName">Business Name</label>
-                <input
-                  id="businessName"
-                  required
-                  value={form.businessName}
-                  onChange={(e) =>
-                    setForm({ ...form, businessName: e.target.value })
-                  }
-                />
-              </div>
-
-              <div className={styles.row}>
-                <div className={styles.field}>
-                  <label htmlFor="category">Category</label>
-                  <input
-                    id="category"
-                    required
-                    placeholder="e.g. Logistics & Freight"
-                    value={form.category}
-                    onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  />
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="location">Location</label>
-                  <input
-                    id="location"
-                    required
-                    value={form.location}
-                    onChange={(e) => setForm({ ...form, location: e.target.value })}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.field}>
-                <label htmlFor="description">Description</label>
-                <textarea
-                  id="description"
-                  rows={4}
-                  required
-                  value={form.description}
-                  onChange={(e) =>
-                    setForm({ ...form, description: e.target.value })
-                  }
-                />
-              </div>
-
-              <div className={styles.row}>
-                <div className={styles.field}>
-                  <label htmlFor="phone">Phone (optional)</label>
-                  <input
-                    id="phone"
-                    value={form.phone}
-                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  />
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="email">Email (optional)</label>
-                  <input
-                    id="email"
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  />
-                </div>
-              </div>
-
-              <div className={styles.field}>
-                <label htmlFor="website">Website (optional)</label>
-                <input
-                  id="website"
-                  value={form.website}
-                  onChange={(e) => setForm({ ...form, website: e.target.value })}
-                  placeholder="yourbusiness.com"
-                />
-              </div>
-
-              <div className={styles.field}>
-                <label htmlFor="coverImage">Cover Image URL (optional)</label>
-                <input
-                  id="coverImage"
-                  value={form.coverImage}
-                  onChange={(e) =>
-                    setForm({ ...form, coverImage: e.target.value })
-                  }
-                  placeholder="https://example.com/photo.jpg"
-                />
-              </div>
-
-              <div className={styles.formActions}>
-                <button
-                  type="button"
-                  className={styles.cancelBtn}
-                  onClick={() => setShowForm(false)}
-                >
-                  Cancel
-                </button>
-                <button type="submit" className={styles.submitBtn}>
-                  List Business
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <BusinessRequestForm
+          mode={{ type: "new_listing" }}
+          categories={categoryList}
+          onClose={() => setShowForm(false)}
+        />
       )}
     </div>
   );
 };
+
+const SkeletonCard = () => (
+  <div className={styles.skeletonCard} aria-hidden="true">
+    <span className={styles.skeletonCover} />
+    <span className={styles.skeletonLine} style={{ width: "35%" }} />
+    <span className={styles.skeletonLine} style={{ width: "70%", height: "1.1rem" }} />
+    <span className={styles.skeletonLine} style={{ width: "50%" }} />
+    <span className={styles.skeletonLine} style={{ width: "90%" }} />
+    <span className={styles.skeletonLine} style={{ width: "80%" }} />
+  </div>
+);
 
 export default BusinessDirectory;
